@@ -1,12 +1,26 @@
 cff-version: 1.2.0
-message: "If you cite this preprint or verification code, please use the metadata below."
-title: "Positive upper Renyi dimension and coherent energy obstructions for multiplicatively invariant circle measures"
+message: "Please cite the manuscript when using these results or the accompanying finite checks."
+type: software
+title: "Positive upper Rényi dimension and dyadic energy bounds for multiplicatively invariant circle measures"
 authors:
   - family-names: Chen
     given-names: Shiwei
-    orcid: "https://orcid.org/0009-0001-2523-700X"
-    affiliation: "Nanjing Tech University"
+    affiliation: "Nanjing Tech University, Nanjing 211816, China"
     email: "zabc@njtech.edu.cn"
+    orcid: "https://orcid.org/0009-0001-2523-700X"
 version: "1.0.0"
 date-released: "2026-12-18"
 license: MIT
+preferred-citation:
+  type: unpublished
+  title: "Positive upper Rényi dimension and dyadic energy bounds for multiplicatively invariant circle measures"
+  authors:
+    - family-names: Chen
+      given-names: Shiwei
+      affiliation: "Nanjing Tech University, Nanjing 211816, China"
+      email: "zabc@njtech.edu.cn"
+      orcid: "https://orcid.org/0009-0001-2523-700X"
+  year: 2026
+  month: 12
+  notes: "Manuscript dated December 18, 2026. MSC 2020 37A44, 28A80, 11K55."
+  license: MIT
