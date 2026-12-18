@@ -41,7 +41,7 @@
 \begin{abstract}
 Let $\mu$ be a probability measure on the circle with a nonzero continuous part, invariant under multiplication by two multiplicatively independent integers greater than one. We prove that its upper R\'enyi dimension is positive for every $0<q<1/2$, without any entropy or ergodicity assumption. For $j+1$ multiplicatively independent generators, the conclusion holds for every invariant probability with a nonzero continuous part and every $0<q<j/(j+1)$.
 The proof bounds the number of simultaneous visits of two nearby points to a common list of cells. It uses Habegger's approximation theorem and graphs with no short cycles. For doubling and tripling, a separate incidence argument using Rhin's exponent gives an explicit positive bound for $0<q<263/788$ and in particular $\overline D_{1/3}(\mu)\ge 1/16800$.
-We also give lower dimension bounds under hypotheses on Shannon entropy growth. For doubling and tripling we prove weighted divergence results for pinned dyadic energies and for fields converging almost surely to one. A purely atomic invariant measure shows that every finite grid can admit an absolutely continuous realization even when the consistent family of grids has no atomless realization.
+We also give lower dimension bounds under hypotheses on Shannon entropy growth. For doubling and tripling we prove weighted divergence results for pinned dyadic energies and for fields converging almost surely to one. Finally, we construct a purely atomic jointly invariant measure whose exact $6^h$-grid cell tables are realized at every finite horizon $h$ by an absolutely continuous probability that is simultaneously $1/h$-nearly invariant in total variation under both $T_2$ and $T_3$.
 \end{abstract}
 
 \maketitle
@@ -50,9 +50,9 @@ We also give lower dimension bounds under hypotheses on Shannon entropy growth. 
 
 Write $T_d x=dx\bmod 1$ on the circle $\T=\R/\Z$, represented by $[0,1)$, and let $\lambda_{\T}$ denote Haar probability. We consider Borel probabilities $\mu$ invariant under both $T_p$ and $T_r$, where $p,r\ge2$ are multiplicatively independent integers. Thus $p^a r^b=1$ for integers $a,b$ forces $a=b=0$. The generators may have common prime factors.
 
-Furstenberg's measure rigidity conjecture asks whether every atomless, jointly ergodic such probability is Haar. Under joint ergodicity and positive entropy for one generator, Rudolph~\cite{Rudolph1990} proved this conclusion for coprime generators. Johnson~\cite{Johnson1992} extended it to nonlacunary semigroups, including all the pairs considered here. The question we address is how much mass can be concentrated on a short list of cells when the entropy rate may vanish.
+Furstenberg's measure rigidity conjecture~\cite{Furstenberg1967} asks whether every atomless, jointly ergodic such probability is Haar. Under joint ergodicity and positive entropy for one generator, Rudolph~\cite{Rudolph1990} proved this conclusion for coprime generators (see also Lyons~\cite{Lyons1988} for the positive-entropy and exactness picture). Johnson~\cite{Johnson1992} extended Rudolph's theorem to nonlacunary semigroups, including all the pairs considered here; in the related setting of Furstenberg's intersection conjecture, $L^q$ and R\'enyi dimensions play a central role in the proofs of Shmerkin~\cite{Shmerkin2019} and Wu~\cite{Wu2019}. The question we address is how much mass can be concentrated on a short list of cells when the entropy rate may vanish.
 
-The difference between orbit density and the distribution of cell masses is important here. For an atomless ergodic $T_p$-invariant probability, Hochman~\cite[Theorem~1.2]{Hochman2026} proves density of almost every $T_r$-orbit even at zero entropy. Density alone gives no quantitative estimate for the masses of the cells visited. For a single invariant map, Badea and Grivaux~\cite[Theorem~1.5]{BadeaGrivaux2023} show that generically an atomless $T_p$-invariant law has $\limsup_n |\widehat\mu(r^n)|>0$. Our estimates use both invariances to give the same law to a family of observations at each scale.
+For an atomless ergodic $T_p$-invariant probability, Hochman~\cite[Theorem~1.2]{Hochman2026} proves density of almost every $T_r$-orbit even at zero entropy, though orbit density alone gives no quantitative estimate for the masses of the cells visited. For a single invariant map, Badea and Grivaux~\cite[Theorem~1.5]{BadeaGrivaux2023} show that generically an atomless $T_p$-invariant law has $\limsup_n |\widehat\mu(r^n)|>0$. Our estimates use both invariances to give the same law to a family of observations at each scale.
 
 \subsection*{Entropy and dimension}
 For integers $m\ge0$ and $0\le u<p^m$, set
@@ -72,7 +72,7 @@ Define
 \]
 When the limsup and liminf agree, write $D_q(\mu)$ for their common value. These dimensions are independent of the integer base. Match each depth to a grid of comparable mesh in the other base. Their common refinement splits each cell into at most a bounded number $K$ of pieces. By concavity, splitting a mass $a$ changes its contribution to the partition sum from $a^q$ to a number in $[a^q,K^{1-q}a^q]$. Thus the entropies differ by $O(1)$, as do the normalizing denominators.
 
-We say that $\mu$ has a \emph{nonzero continuous part} if it assigns positive mass to the complement of its countable set of atoms. The distinction between Shannon and R\'enyi entropy matters even for invariant laws. For instance, the Haar lower bound in the semigroup case of Burton and Juschenko~\cite[Theorem~0.2]{BurtonJuschenko2026} is weighted by upper Shannon entropy dimension. That weight vanishes when $H_m=o(m)$. For $q<1$, the sum defining $H_q(m)$ can still be large because many cells have small positive masses.
+We say that $\mu$ has a \emph{nonzero continuous part} if it assigns positive mass to the complement of its countable set of atoms. For instance, the Haar lower bound in the semigroup case of Burton and Juschenko~\cite[Theorem~0.2]{BurtonJuschenko2026} is weighted by upper Shannon entropy dimension, which vanishes when $H_m=o(m)$. For $q<1$, the sum defining $H_q(m)$ can still be large because many cells have small positive masses.
 
 \subsection*{Dimension bounds}
 
@@ -88,7 +88,7 @@ More precisely, for every $0<\alpha<1$ there is a finite $D=D(p,r,\alpha)>0$, in
 More generally, let $j\ge1$ and let $\mu$ be a probability on $\T$ with a nonzero continuous part, invariant under $T_p,T_{r_1},\dots,T_{r_j}$ for $j+1$ multiplicatively independent integers $p,r_1,\dots,r_j\ge2$. Then $\overline D_q(\mu)>0$ for every $0<q<j/(j+1)$.
 \end{theorem}
 
-We observe the orbit of each point under products $T_p^aT_r^b$ of comparable expansion. For two nearby points, the differences of the observations are predictable from their original separation. Section~\ref{sec:coding} uses this fact to encode points whose observations fall mostly in one short list of cells. A counting bound for simultaneous visits forces substantial mass outside the list at infinitely many depths. To obtain lists of nearly linear size in the number of rows we use Matveev's estimate~\cite{BMS2006} and Habegger's approximation theorem~\cite{Habegger2018}. The resulting $D$ is existential.
+We observe the orbit of each point under products $T_p^aT_r^b$ of comparable expansion. For two nearby points, the differences of the observations are predictable from their original separation. Section~\ref{sec:coding} uses this fact to encode points whose observations fall mostly in one short list of cells. A counting bound for simultaneous visits forces substantial mass outside the list at infinitely many depths. To obtain lists of nearly linear size in the number of rows we use Matveev's estimate~\cite{Matveev2000,BMS2006} and Habegger's approximation theorem~\cite{Habegger2018}. The resulting $D$ is existential.
 
 For doubling and tripling, Section~\ref{sec:explicit} gives an incidence argument independent of Habegger's theorem, using Rhin's exponent~\cite{Rhin1987}. It gives the following explicit constants.
 
@@ -119,7 +119,7 @@ In Part~II we take $(p,r)=(2,3)$. Let $V_k$ be the real step functions on the de
   E(g) = \int_{\T} (g - g \circ T_3)^2\,d\mu, \qquad
   C_k(\psi) = \min_{\substack{g \in V_k \\ \int g\psi\,d\mu = 1}} E(g) \qquad (k \ge l).
 \]
-The constraint is feasible since $\psi/\int\psi^2\,d\mu$ satisfies it. The minimum exists by finite-dimensional least squares on this affine subspace. For Haar measure every pin has zero imbalance, so assertions involving a nonzero imbalance will be conditional on the choice of such a pin.
+The constraint is met by $\psi/\int\psi^2\,d\mu$, so the minimum exists by finite-dimensional least squares on this affine subspace. For Haar measure every pin has zero imbalance, so $C_k(\psi)$ is defined only for pins with $\Delta\ne0$.
 
 Write $D_i$ for the binary digits of $x$, using the terminating expansion at dyadic rationals. Put $S=(-1)^{D_1}$ and define the reverse forecasts by
 \[
@@ -127,19 +127,19 @@ Write $D_i$ for the binary digits of $x$, using the terminating expansion at dya
 \]
 Use zero on suffixes of probability zero. We call fields $g_k\in V_k$ \emph{calibrated} if $g_k\to1$ almost surely. We compare the energies of these forecasts with the minima over all fields satisfying the pin constraint.
 
-\begin{theorem}\label{thm:sieves}
+\begin{theorem}\label{thm:energy}
 Let $\mu$ be a $T_2$- and $T_3$-invariant probability measure on $\T$.
 \begin{enumerate}[leftmargin=2em]
   \item \emph{(Pinned minima.)} Suppose $\mu$ has a nonzero continuous part. For every $l\ge0$, every $\psi\in V_l$ with $\Delta\ne0$, and every $0<\kappa<1/4$, set $k_s=\lfloor\kappa\log_2 s\rfloor$. Then, starting sufficiently late that $k_s\ge l$,
-  \begin{equation}\label{eq:pinned-sieve}
+  \begin{equation}\label{eq:pinned-energy}
     \sum_{s \text{ large}} 2^{s + k_s} C_{k_s}(\psi) = \infty.
   \end{equation}
   In particular, $C_k(\psi) > 0$ for all $k \ge l$, and for every $A > 4$ we have $C_k(\psi) > 2^{-2^{Ak}}$ for infinitely many $k$.
   \item \emph{(Calibrated fields.)} If $\mu$ is atomless and $g_k \in V_k$ satisfies $g_k(x) \to 1$ $\mu$-almost surely, then
-  \begin{equation}\label{eq:cal-sieve}
+  \begin{equation}\label{eq:cal-energy}
     \sum_{k \ge 1} 2^{\zeta k} E(g_k) = \infty \qquad \text{for every } \zeta > 2
   \end{equation}
-  and for every $\zeta>1$ if all fields take values in $\{-1,1\}$. If, in addition, this atomless law has zero entropy rate, i.e. $H_m/m\to0$, the reverse forecasts are calibrated and satisfy~\eqref{eq:cal-sieve}.
+  and for every $\zeta>1$ if all fields take values in $\{-1,1\}$. If, in addition, this atomless law has zero entropy rate, i.e. $H_m/m\to0$, the reverse forecasts are calibrated and satisfy~\eqref{eq:cal-energy}.
 
   For every jointly invariant $\mu$, including laws with atoms or positive entropy rate,
   \[
@@ -151,7 +151,7 @@ Let $\mu$ be a $T_2$- and $T_3$-invariant probability measure on $\T$.
   \end{equation}
   Consequently $\Delta^2\sum_{k\ge l} C_k(\psi)\le 8\ln 3$.
 
-  \item \emph{(A finite relaxation.)} Take $l=0$ and $\psi=1_{[0,1/2)}-1_{[1/2,1)}$. There exists a purely atomic, jointly invariant probability $\mu_*$ with full support and $\int\psi\,d\mu_*=1/2$ such that
+  \item \emph{(Nearly invariant absolutely continuous horizons.)} Take $l=0$ and $\psi=1_{[0,1/2)}-1_{[1/2,1)}$. There exists a purely atomic, jointly invariant probability $\mu_*$ with full support and $\int\psi\,d\mu_*=1/2$ such that
   \[
     H_m\asymp\log(m+1),\qquad D_q(\mu_*)=1\quad(0<q<1),\qquad
     C_k(\psi)\asymp\frac{2^{-k}}{k+1}.
@@ -163,7 +163,7 @@ Let $\mu$ be a $T_2$- and $T_3$-invariant probability measure on $\T$.
 \end{enumerate}
 \end{theorem}
 
-The weighted divergence in part~(1) is consistent with the unweighted upper bound. In part~(2) the residual term in~\eqref{eq:decomp} prevents a direct inference of the same weighted divergence for the minima. Section~\ref{sec:counterexample} proves part~(3), showing why absolute continuity at each finite horizon gives no guarantee of atomlessness in the limit. Appendix~\ref{sec:matrix} gives the finite matrix for the pinned minimum.
+The weighted divergence in part~(1) is consistent with the unweighted upper bound. In part~(2) the residual term in~\eqref{eq:decomp} prevents a direct inference of the same weighted divergence for the minima. Section~\ref{sec:counterexample} proves part~(3), showing that exact finite-horizon cell tables and $O(1/h)$ total-variation near-invariance under both maps do not force an atomless weak-$*$ limit. Appendix~\ref{sec:matrix} gives the finite matrix for the pinned minimum.
 
 \section*{Part I. Upper and lower R\'enyi dimensions}
 
@@ -227,16 +227,16 @@ Two Diophantine estimates enter the proof. First, for some $c_0>0$ and $\tau<\in
 \begin{equation}\label{eq:matveev}
   \|j\theta\|_{\R/\Z} \ge c_0 j^{-\tau} \qquad \text{for all } j \ge 1.
 \end{equation}
-Indeed, for the nearest integer $a$ to $j\theta$, the number $r^j p^{-a}-1$ is nonzero by multiplicative independence. Its absolute value is comparable to $|j\theta-a|$, since $|j\theta-a|\le1/2$. The bases have fixed heights and the exponents are $O(j)$. Matveev's real logarithm bound in the form of~\cite[Theorem~9.4]{BMS2006} therefore gives~\eqref{eq:matveev}, adjusting the constant for the finitely many small $j$.
+Indeed, for the nearest integer $a$ to $j\theta$, the number $r^j p^{-a}-1$ is nonzero by multiplicative independence. Its absolute value is comparable to $|j\theta-a|$, since $|j\theta-a|\le1/2$. The bases have fixed heights and the exponents are $O(j)$. Matveev's real logarithm bound~\cite{Matveev2000} (in the explicit form of~\cite[Theorem~9.4]{BMS2006}) therefore gives~\eqref{eq:matveev}, adjusting the constant for the finitely many small $j$.
 
-For $(p,r)=(2,3)$ one may use $\tau=8$ by Rhin's estimate~\cite{Rhin1987}. The bound for $\log 2/\log 3$ recorded in~\cite[Section~1.2]{FQQ2023} has exponent below eight. For the reciprocal use $|j\theta-a|=\theta|j-a/\theta|$ and $a\asymp j$.
+For $(p,r)=(2,3)$ one may use $\tau=8$ by Rhin's estimate~\cite{Rhin1987} (see also~\cite[Section~1.2]{FQQ2023}), which gives $|u_0+u_1\log 2+u_2\log 3|\ge H^{-7.616}$ for nonzero integer triples of height $H$ above an absolute threshold. For the reciprocal use $|j\theta-a|=\theta|j-a/\theta|$ and $a\asymp j$.
 
 The second estimate is Habegger's theorem~\cite[arXiv v1, Theorem~6(i)--(ii), p.~6]{Habegger2018} with degree one. Fix a compact globally subanalytic set $X\subset\R^n$ and $\epsilon>0$. There are $c_1\ge1$ and $\eta\in(0,1]$ such that for every $\lambda\ge1/\eta$ and $T\ge1$ one can choose at most $c_1T^\epsilon$ connected sets $U\subset X$ with the following properties.
 \begin{itemize}[leftmargin=2em]
 \item Each $U$ is open in the nonsingular locus of a real algebraic set of dimension $\dim U$, hence is an embedded real-analytic manifold.
 \item If $x\in X$ is at max-norm distance less than $c_1^{-1}T^{-\lambda}$ from a rational vector of coordinate heights at most $T$, then $\operatorname{dist}(x,U)<T^{-\eta\lambda}$ for some such $U$.
 \end{itemize}
-The height of a reduced rational $a/b$ is $\max(|a|,|b|)$. Habegger's distance truncated at one agrees with ordinary distance whenever the truncated value is below one. The order of choices matters here. We shall fix $X$ independently of $B$ and the first row, then choose $\lambda$ after $\eta$ is known.
+The height of a reduced rational $a/b$ is $\max(|a|,|b|)$. Habegger's distance truncated at one agrees with ordinary distance whenever the truncated value is below one. The order of choices matters here: we fix $X$ independently of $B$ and the first row, then choose $\lambda$ after $\eta$ is known (the induction below remains valid even if $c_1$ also depends on $\lambda$, since $\lambda$ is fixed before $B$).
 
 \subsection{Constancy on real-algebraic pieces}
 
@@ -340,11 +340,11 @@ The box constant $C>4+2\sum_i\theta_i$ suffices for every coordinate, and the ra
 \[
  \overline D_q(\mu)\ge \frac{\alpha-q/[j(1-q)]}{D}\qquad(0<q<1).
 \]
-For $0<q<j/(j+1)$ choose $\alpha\in(q/[j(1-q)],1)$. Products of the original generators alone give no increase in multiplicative rank.
+For $0<q<j/(j+1)$ choose $\alpha\in(q/[j(1-q)],1)$.
 \end{proof}
 
 \begin{remark}
-The function \texttt{verify\_commuting\_packets} in the companion script counts the unordered sums $u_b+u_{b'}$ for $0\le b<b'<64$. For $(p,r)=(6,12)$ there are $1926$ values of multiplicity one and $45$ of multiplicity two. For example,
+Adjoining products of the original generators does not increase the multiplicative rank. Moreover, the function \texttt{verify\_commuting\_packets} in the companion script counts the unordered sums $u_b+u_{b'}$ for $0\le b<b'<64$. For $(p,r)=(6,12)$ there are $1926$ values of multiplicity one and $45$ of multiplicity two. For example,
 \[
  u_{43}+u_{44}=u_{47}+u_{48}=536870912/129140163 .
 \]
@@ -490,7 +490,7 @@ For parts~(2) and~(3), apply~\eqref{eq:entropy-step} with $M = \lceil N^a \rceil
 From now on $(p,r)=(2,3)$. The argument uses a finite block of binary digits, as in the conditional digit method of Host~\cite{Host1995}. For related equidistribution results see Lindenstrauss~\cite{Lindenstrauss2001} and for effective entropy estimates see Bourgain, Lindenstrauss, Michel and Venkatesh~\cite{BLMV2009}. Here we obtain the required entropy on a portion of the mass by capping the heaviest cells. The size of this portion may tend to zero.
 
 \begin{lemma}\label{lem:host-transfer}
-Fix $0<\rho<1$, $0<\kappa<\rho/2$ and $A_0\in\R$. There is a depth $m_0=m_0(\rho,\kappa,A_0)$ with the following property. Let $m\ge m_0$ and suppose a probability $\nu$ on $\T$ satisfies $t\nu\le\mu$ with $t>0$ and $H_m(\nu)\ge\rho m$. Then every interval $J$ of length $1/(6\cdot2^k)$ with $0\le k\le\kappa\log_2 m+A_0$ satisfies
+Fix $0<\rho<1$, $0<\kappa<\rho/2$ and $C_*\in\R$. There is a depth $m_0=m_0(\rho,\kappa,C_*)$ with the following property. Let $m\ge m_0$ and suppose a probability $\nu$ on $\T$ satisfies $t\nu\le\mu$ with $t>0$ and $H_m(\nu)\ge\rho m$. Then every interval $J$ of length $1/(6\cdot2^k)$ with $0\le k\le\kappa\log_2 m+C_*$ satisfies
 \begin{equation}\label{eq:host-lb}
   \mu(J) \ge c_{\rho,\kappa}\, t\, |J|.
 \end{equation}
@@ -520,10 +520,10 @@ For an interval $J$ of length $2u = 1/(6 \cdot 2^k)$, let $\phi$ be the unit-hei
 because $Q \asymp m$ and $u \gg Q^{-\kappa}$ with $2\kappa < \rho_2 < 1$. In particular $1/(uQ)=o(u)$ since $\kappa<1/2$. Hence $\mu(J) \ge t\omega(J) \ge t\int \phi\,d\omega \ge c_{\rho,\kappa}\, t\, |J|$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:sieves}(1)]
-Fix $l\ge0$ and $\psi\in V_l$ with $\Delta\ne0$. Use $\rho,\kappa,A_0$ as in Lemma~\ref{lem:host-transfer}. Let $t$ be the mass missed by the $L$ heaviest dyadic cells of depth $m$ with $\log_2 L\ge\rho m$. For $t>0$ cap the mass of each cell $I$ at $t/L$, preserving its conditional distribution. The retained mass is at least $t$. Indeed, this follows from the cap if at least $L$ cells reach it, and otherwise the entire tail is retained. Normalizing gives a probability $\nu$ with $t\nu\le\mu$ and maximum cell mass at most $1/L$, so $H_m(\nu)\ge\log_2 L\ge\rho m$.
+\begin{proof}[Proof of Theorem~\ref{thm:energy}(1)]
+Fix $l\ge0$ and $\psi\in V_l$ with $\Delta\ne0$. Use $\rho,\kappa,C_*$ as in Lemma~\ref{lem:host-transfer}. Let $t$ be the mass missed by the $L$ heaviest dyadic cells of depth $m$ with $\log_2 L\ge\rho m$. For $t>0$ cap the mass of each cell $I$ at $t/L$, preserving its conditional distribution. The retained mass is at least $t$. Indeed, this follows from the cap if at least $L$ cells reach it, and otherwise the entire tail is retained. Normalizing gives a probability $\nu$ with $t\nu\le\mu$ and maximum cell mass at most $1/L$, so $H_m(\nu)\ge\log_2 L\ge\rho m$.
 
-For $0\le k\le\kappa\log_2 m+A_0$, the square $(g-g\circ T_3)^2$ for $g\in V_k$ is constant on the cells of length $1/(6\cdot 2^k)$. Applying~\eqref{eq:host-lb} to these cells gives $E(g)\ge c_{\rho,\kappa}\,t\,E_{\lambda_{\T}}(g)$, where the subscript denotes energy with respect to Haar measure. For $t=0$ this inequality is immediate.
+For $0\le k\le\kappa\log_2 m+C_*$, the square $(g-g\circ T_3)^2$ for $g\in V_k$ is constant on the cells of length $1/(6\cdot 2^k)$. Applying~\eqref{eq:host-lb} to these cells gives $E(g)\ge c_{\rho,\kappa}\,t\,E_{\lambda_{\T}}(g)$, where the subscript denotes energy with respect to Haar measure. For $t=0$ this inequality is immediate.
 
 To bound Haar energy, choose a depth-$(k+1)$ cell $I$ on which $|g|$ equals $\|g\|_\infty$ and set $f=1_I-1_{I+1/2}$. The adjoint of composition with $T_3$ on $L^2(\lambda_{\T})$ is $Ph(x)=\frac13\sum_{a=0}^2h((x+a)/3)$. The counts of equally spaced lattice points in the two half-open intervals of equal length differ by at most one. Hence $\|P^jf\|_\infty\le3^{-j}$ and $\|P^jf\|_1\le 2|I|$, so
 \[
@@ -538,21 +538,21 @@ The series converges in $L^2$ and $h-Ph=f$. By antisymmetry and Cauchy--Schwarz,
 \]
 This gives $E_{\lambda_{\T}}(g)\gg 2^{-k}\|g\|_\infty^2$. Every admissible field satisfies $1\le\|g\|_\infty\|\psi\|_\infty$, so after reducing the constant we have
 \begin{equation}\label{eq:finite-transfer}
-  C_k(\psi) \ge \frac{c_{\rho,\kappa}\, 2^{-k}}{\|\psi\|_\infty^2}\, t \qquad (l \le k \le \kappa\log_2 m + A_0,\ 2\kappa < \rho).
+  C_k(\psi) \ge \frac{c_{\rho,\kappa}\, 2^{-k}}{\|\psi\|_\infty^2}\, t \qquad (l \le k \le \kappa\log_2 m + C_*,\ 2\kappa < \rho).
 \end{equation}
 
 Now choose $2\kappa<\rho<\rho'<1/2$, $m=\lfloor s/10\rfloor$ and $L=\lfloor 2^{\rho' m}\rfloor$. Then $\log_2 L\ge\rho m$ for large $s$. Dirichlet's pigeonhole argument gives a reduced fraction $a/b_0$ with $1\le b_0\le B$ and $|b_0\theta-a|\le1/B$. By~\eqref{eq:matveev} with $\tau=8$, $b_0\gg B^{1/8}$. In each block of $b_0$ consecutive phases $\{b\theta\}$ the points lie within $1/B$ of a translated grid of mesh $1/b_0$, one point for each grid site. Cover the final partial block by one full block. The number of blocks is at most $2B/b_0$, so any interval of length $h$ captures a fraction $O(h+1/b_0)$ of the rows.
 
-The map $v\mapsto c2^v$ on $[0,1]$ has uniformly bounded inverse derivative for $1/8\le c\le1/4$. Thus each ordered cell pair in~\eqref{eq:cell-approx}, allowing both wraps, captures a fraction $O(2^{-m}+B^{-1/8})=O(2^{-m})$. Multiplying by $L^2$ gives $o(1)$, proving the pair bound. Lemma~\ref{lem:coding} gives $\sum_s 2^s t_s=\infty$ for this choice of lists. Since $k_s=\lfloor\kappa\log_2 s\rfloor$ satisfies the upper cutoff in~\eqref{eq:finite-transfer} for a sufficiently large fixed $A_0$, we have $t_s\ll_\psi 2^{k_s} C_{k_s}(\psi)$ with the other parameters fixed. This proves~\eqref{eq:pinned-sieve}.
+The map $v\mapsto c2^v$ on $[0,1]$ has uniformly bounded inverse derivative for $1/8\le c\le1/4$. Thus each ordered cell pair in~\eqref{eq:cell-approx}, allowing both wraps, captures a fraction $O(2^{-m}+B^{-1/8})=O(2^{-m})$. Multiplying by $L^2$ gives $o(1)$, proving the pair bound. Lemma~\ref{lem:coding} gives $\sum_s 2^s t_s=\infty$ for this choice of lists. Since $k_s=\lfloor\kappa\log_2 s\rfloor$ satisfies the upper cutoff in~\eqref{eq:finite-transfer} for a sufficiently large fixed $C_*$, we have $t_s\ll_\psi 2^{k_s} C_{k_s}(\psi)$ with the other parameters fixed. This proves~\eqref{eq:pinned-energy}.
 
-Nesting $V_k\subset V_{k+1}$ makes the minima nonincreasing. A zero minimum would persist, contradicting~\eqref{eq:pinned-sieve}. If $C_k(\psi)\le 2^{-2^{Ak}}$ eventually for some $A>4$, choose $1/A<\kappa<1/4$. Then $2^{A k_s}\gg s^{A\kappa}$ with $A\kappa>1$, forcing the series in~\eqref{eq:pinned-sieve} to converge.
+Nesting $V_k\subset V_{k+1}$ makes the minima nonincreasing. A zero minimum would persist, contradicting~\eqref{eq:pinned-energy}. If $C_k(\psi)\le 2^{-2^{Ak}}$ eventually for some $A>4$, choose $1/A<\kappa<1/4$. Then $2^{A k_s}\gg s^{A\kappa}$ with $A\kappa>1$, forcing the series in~\eqref{eq:pinned-energy} to converge.
 \end{proof}
 
 \section{Calibrated fields and the forecast energy}\label{sec:columns}
 
-\begin{proof}[Proof of Theorem~\ref{thm:sieves}(2)]
+\begin{proof}[Proof of Theorem~\ref{thm:energy}(2)]
 \emph{Prediction from a suffix.}
-Fix $0<c<\alpha<1$ and take $D>\alpha$ from the list construction in Section~\ref{sec:definable} for doubling and tripling. Write $k=\lfloor cs\rfloor$ and $m=\lceil Ds\rceil$. For $g\in V_k$ write
+Fix $0<c<\alpha<1$ and let $D=D(2,3,\alpha)$ be the constant supplied by the list construction in Section~\ref{sec:definable}. Write $k=\lfloor cs\rfloor$ and $m=\lceil Ds\rceil$. For $g\in V_k$ write
 \[
  g(x)=(-1)^{\lfloor2x\rfloor}f(\lfloor 2^k T_2x\rfloor).
 \]
@@ -638,9 +638,9 @@ For any minimizer $h_k$, the direction $g_k^{\rm f}-\Delta h_k$ has zero pin. Va
 Even at zero entropy for an atomless law, the residual energy in~\eqref{eq:decomp} may account for the weighted divergence. To transfer the threshold $\zeta>2$ to $C_k(\psi)$ it would suffice, for example, that $\Delta h_k\to1$ almost surely. The pin constraint alone gives no such conclusion.
 \end{remark}
 
-\section{A counterexample to the finite relaxation}\label{sec:counterexample}
+\section{An atomic law with absolutely continuous, nearly invariant horizons}\label{sec:counterexample}
 
-\begin{proof}[Proof of Theorem~\ref{thm:sieves}(3)]
+\begin{proof}[Proof of Theorem~\ref{thm:energy}(3)]
 For $j \ge 1$, put $d_j = 6^j + 1$, let $\sigma_j$ be the uniform probability measure on $\{a/d_j : 1 \le a \le 6^j\}$, and define
 \begin{equation}\label{eq:mu-star}
   \mu_* = \frac{1}{2}\delta_0 + \sum_{j \ge 1} \frac{1}{2j(j+1)}\sigma_j.
@@ -663,7 +663,7 @@ Let $\eta_h$ be uniform on $[0, 6^{-4h}]$, and define the absolutely continuous 
 \]
 Every shift in the kernel is between zero and $6^{h-1}6^{-4h}=6^{-3h-1}$. For $1\le j<h$ coprimality gives distance at least $1/(d_j6^h)>6^{-2h}$ from a retained grid point to the next right cell boundary. For zero that distance is $6^{-h}$. Thus the shifts leave every retained atom in its original cell, and the Haar term is unchanged. It follows that $\nu_h$ agrees with $\mu_*$ on the whole $6^h$-grid algebra. This transfers exactly the stated commuting identities at horizon $h$.
 
-Each $T_i$ is a circle endomorphism preserving $\rho_h$. Acting by $T_i$ on the kernel shifts one index of the averaging square by one. After cancellation the difference is an entering boundary row minus a departing row (or two columns), each of mass $1/h$. Testing on any Borel set after convolution with $\rho_h$ gives the claimed bound $1/h$. No exact invariance of $\nu_h$ on arbitrarily fine grids is asserted.
+Each $T_i$ is a circle endomorphism preserving $\rho_h$. Acting by $T_i$ on the kernel shifts one index of the averaging square by one. After cancellation the difference is an entering boundary row minus a departing row (or two columns), each of mass $1/h$. Testing on any Borel set after convolution with $\rho_h$ gives the claimed bound $1/h$.
 
 Let $W_m$ be the depth-$m$ dyadic word under $\mu_*$, and $J$ the mixture index in~\eqref{eq:mu-star}, with $J=0$ for the atom. Since $\sum_{j\ge1}j^{-2}\log(j+1)<\infty$, we have $H(J)<\infty$ and
 \[
@@ -701,7 +701,7 @@ Suppose that on every fixed mixed grid the two invariance identities eventually 
 \appendix
 \section{Finite computation of the pinned minimum}\label{sec:matrix}
 
-For $\mu_*$ and the half-circle pin in Theorem~\ref{thm:sieves}(3), put $M=2^k$ and use the suffix variable $z=T_2x$. Then $g(x)=S f_u$ with $u=\lfloor Mz\rfloor$. For $e=\lfloor3\{Mz\}\rfloor$ write
+For $\mu_*$ and the half-circle pin in Theorem~\ref{thm:energy}(3), put $M=2^k$ and use the suffix variable $z=T_2x$. Then $g(x)=S f_u$ with $u=\lfloor Mz\rfloor$. For $e=\lfloor3\{Mz\}\rfloor$ write
 \[
  3u+e=M a+v,\quad 0\le v<M,\qquad
  \sigma_{ue}=(-1)^a=(-1)^{\lfloor(3u+e)/M\rfloor}.
@@ -718,13 +718,12 @@ Thus $\int g\psi\,d\mu_*=b^\top f$ and
 The Haar lower bound on this grid makes $A$ positive definite. Solving $A\xi=b$ gives $C_k=1/(b^\top\xi)$ and minimizing vector $C_k\xi$. Direct integration on the $6M$-grid provides a separate computation of the energy.
 
 \subsection*{Code Availability}
-The companion file \texttt{verify\_certificates.py} uses integer and rational arithmetic. It checks commuting readings, separation and collisions of sums, reverse decoding, rounded trace and convolution identities, exponent arithmetic, a six-cell tail and entropy bound, triadic multiplicities and Parseval for a trimmed block. It also checks nested tables and smoothing through $h=5$, pinned systems and forecast energies through $k=5$, four further mixtures of Haar and rational grid measures, and a rectangle of iterates on the $37$-point grid. These are finite tests. The coding, Diophantine and incidence arguments, entropy transfer, convergence and divergence results, and construction for arbitrary horizons are proved in the text using the cited inputs.
+The companion file \texttt{verify\_certificates.py} uses integer and rational arithmetic. It checks commuting readings, separation and collisions of sums, reverse decoding, rounded trace and convolution identities, exponent arithmetic, a six-cell tail and entropy bound, triadic multiplicities and Parseval for a trimmed block. It also checks nested tables and smoothing through $h=5$, pinned systems and forecast energies through $k=5$, four further mixtures of Haar and rational grid measures, and a rectangle of iterates on the $37$-point grid. These scripts provide finite algebraic checks; all asymptotic and infinite-scale theorems are proved directly in the text.
 
-\subsection*{Use of computational tools}
-Generative AI tools assisted with mathematical exploration, proof
-checking, manuscript editing and preparation of the verification code.
+\subsection*{Use of generative AI}
+The author used generative AI tools to assist with mathematical exploration, proof checking, manuscript editing, and preparation of the companion verification code. The author verified all proofs and computations and takes full responsibility for the content of this paper.
 
-\begin{thebibliography}{14}
+\begin{thebibliography}{19}
 
 \bibitem{BadeaGrivaux2023}
 Catalin Badea and Sophie Grivaux,
@@ -751,6 +750,11 @@ Aihua Fan, Herv\'e Queff\'elec, and Martine Queff\'elec,
 \emph{Old and new results on the Furstenberg sets},
 \arxivref{2303.06850} (2023).
 
+\bibitem{Furstenberg1967}
+Harry Furstenberg,
+\emph{Disjointness in ergodic theory, minimal sets, and a problem in Diophantine approximation},
+\href{https://doi.org/10.1007/BF01692494}{Math.\ Systems Theory \textbf{1} (1967), 1--49}.
+
 \bibitem{Habegger2018}
 P.~Habegger,
 \emph{Diophantine approximations on definable sets},
@@ -776,6 +780,16 @@ Elon Lindenstrauss,
 \emph{$p$-adic foliation and equidistribution},
 \href{https://doi.org/10.1007/BF02809889}{Israel J.\ Math.\ \textbf{122} (2001), 29--42}.
 
+\bibitem{Lyons1988}
+Russell Lyons,
+\emph{On measures simultaneously $2$- and $3$-invariant},
+\href{https://doi.org/10.1007/BF02766212}{Israel J.\ Math.\ \textbf{61} (1988), 219--224}.
+
+\bibitem{Matveev2000}
+E.~M.~Matveev,
+\emph{An explicit lower bound for a homogeneous rational linear form in the logarithms of algebraic numbers.~II},
+\href{https://doi.org/10.1070/IM2000v064n06ABEH000314}{Izv.\ Math.\ \textbf{64} (2000), no.~6, 1217--1269}.
+
 \bibitem{MRSS2019}
 Brendan Murphy, Misha Rudnev, Ilya D.~Shkredov, and Yurii N.~Shteinikov,
 \emph{On the few products, many sums problem},
@@ -795,6 +809,16 @@ Daniel J.~Rudolph,
 Ilya D.~Shkredov and Dmitrii Zhelezov,
 \emph{On additive bases of sets with small product set},
 \href{https://doi.org/10.1093/imrn/rnw291}{Int.\ Math.\ Res.\ Not.\ IMRN (2018), no.~5, 1585--1599}, \arxivref{1606.02320}.
+
+\bibitem{Shmerkin2019}
+Pablo Shmerkin,
+\emph{On Furstenberg's intersection conjecture, self-similar measures, and the $L^q$ norms of convolutions},
+\href{https://doi.org/10.4007/annals.2019.189.2.1}{Ann.\ of Math.\ (2) \textbf{189} (2019), no.~2, 319--391}.
+
+\bibitem{Wu2019}
+Meng Wu,
+\emph{A proof of Furstenberg's conjecture on the intersections of $\times p$- and $\times q$-invariant sets},
+\href{https://doi.org/10.4007/annals.2019.189.3.2}{Ann.\ of Math.\ (2) \textbf{189} (2019), no.~3, 707--751}.
 
 \end{thebibliography}
 

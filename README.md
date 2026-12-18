@@ -11,8 +11,8 @@ December 18, 2026 · MSC 2020 37A44, 28A80, 11K55
 
 Let $T_d x=dx\bmod 1$ on the circle. A probability has a nonzero continuous part if it gives positive mass to the complement of its atoms.
 
-- **Complete proof, upper dimension.** For multiplicatively independent integers $p,r\ge2$, every jointly invariant probability $\mu$ with a nonzero continuous part satisfies $\overline D_q(\mu)>0$ for $0<q<1/2$. The generators may share prime factors. No ergodicity or positive entropy is assumed. For $j+1$ multiplicatively independent generators, every jointly invariant probability with a nonzero continuous part satisfies $\overline D_q(\mu)>0$ for $0<q<j/(j+1)$.
-- **Complete proof, explicit constants.** For doubling and tripling under the same continuous-part hypothesis, an incidence argument independent of Habegger's theorem uses Rhin's exponent. For every $0<q<1$ it gives
+- **Upper Rényi dimension (Theorem 1.1).** For multiplicatively independent integers $p,r\ge2$, every jointly invariant probability $\mu$ with a nonzero continuous part satisfies $\overline D_q(\mu)>0$ for $0<q<1/2$. The generators may share prime factors, and no ergodicity or positive entropy is assumed. For $j+1$ multiplicatively independent generators, every jointly invariant probability with a nonzero continuous part satisfies $\overline D_q(\mu)>0$ for $0<q<j/(j+1)$.
+- **Explicit constants for doubling and tripling (Theorem 1.2).** Under the same continuous-part hypothesis, an incidence argument independent of Habegger's theorem uses Rhin's exponent and gives, for every $0<q<1$,
 
 $$
 \overline D_q(\mu)\ge\max\left\{0,\frac{1/2-q/(1-q)}{8},\frac{263/525-q/(1-q)}{16}\right\}.
@@ -20,10 +20,10 @@ $$
 
 The last term is positive for $0<q<263/788$ and equals $1/16800$ at $q=1/3$.
 
-- **Conditional corollary.** Corollary 1.3 gives a stronger limsup bound under a hypothesis on the upper growth exponent of Shannon entropy. Its liminf conclusions use growth estimates at all sufficiently large depths.
-- **Necessary sieve.** For doubling and tripling, Theorem 1.4 gives weighted divergence for the pinned minima with a nonzero continuous part and a fixed pin of nonzero imbalance. The calibrated-field result assumes atomlessness. The reverse forecasts of an atomless law with zero entropy rate are calibrated. Their unweighted energy sum is at most $8\ln 3$ for every jointly invariant law. The decomposition in Theorem 1.4 explains why weighted divergence for the forecasts does not directly give the same threshold for the minima.
-- **Counterexample to a finite relaxation.** For the half-circle pin, the paper constructs one purely atomic invariant law with imbalance $1/2$. At each horizon $h$ an absolutely continuous law realizes its entire $6^h$-cell table, including identities resolved on that grid, with invariance error at most $1/h$. These tables are projectively consistent.
-- **Open questions.** For two generators, the arguments leave open unconditional positivity of the lower dimension, upper-dimension positivity for $1/2\le q<1$ without further assumptions, and Furstenberg's measure rigidity conjecture.
+- **Lower dimension bounds under Shannon growth (Corollary 1.3).** Gives a stronger limsup bound under a hypothesis on the upper growth exponent of Shannon entropy, and liminf conclusions under growth estimates at all sufficiently large depths.
+- **Dyadic energy divergence and upper budget (Theorem 1.4(1)–(2)).** For doubling and tripling, Theorem 1.4 gives weighted divergence for the pinned minima when $\mu$ has a nonzero continuous part and a pin has nonzero imbalance, and for calibrated fields when $\mu$ is atomless. Reverse forecasts of an atomless zero-entropy law are calibrated and have unweighted energy sum at most $8\ln 3$ for every jointly invariant law.
+- **Nearly invariant finite horizons (Theorem 1.4(3)).** For the half-circle pin, an explicit purely atomic invariant law with imbalance $1/2$ admits, at every horizon $h$, an absolutely continuous probability realizing its exact $6^h$-cell table with simultaneous total-variation invariance error at most $1/h$ under both $\times 2$ and $\times 3$.
+- **Open questions.** For two generators, unconditional positivity of the lower dimension, upper-dimension positivity for $1/2\le q<1$ without further assumptions, and Furstenberg's measure rigidity conjecture remain open.
 
 ## Exact verification
 
@@ -56,4 +56,4 @@ Run `tectonic main.tex` to build the PDF. This revision was checked with Tectoni
 
 [CITATION.cff](CITATION.cff) lists the manuscript as the preferred citation. The date identifies this manuscript revision. The [MIT license](LICENSE) covers the manuscript source, PDF, documentation and verification code.
 
-Generative AI tools assisted with mathematical exploration, proof checking, manuscript editing and preparation of the verification code.
+Generative language models assisted with mathematical exploration, proof checking, manuscript editing, and preparation of the verification code. The author takes full responsibility for the statements, proofs, references, and code.
