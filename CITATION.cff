@@ -24,3 +24,5 @@ preferred-citation:
   month: 12
   notes: "Manuscript dated December 18, 2026. MSC 2020 37A44, 28A80, 11K55."
   license: MIT
+doi: "10.5281/zenodo.25377656"
+repository-code: "https://github.com/shiwei-math/furstenberg-zero-entropy-renyi"

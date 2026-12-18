@@ -1,5 +1,9 @@
 # Positive upper Rényi dimension and dyadic energy bounds for multiplicatively invariant circle measures
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25377656.svg)](https://doi.org/10.5281/zenodo.25377656)
+
+- **Archival Zenodo DOI:** [10.5281/zenodo.25377656](https://doi.org/10.5281/zenodo.25377656)
+
 **Shiwei Chen**\
 Nanjing Tech University, Nanjing 211816, China\
 [zabc@njtech.edu.cn](mailto:zabc@njtech.edu.cn) · [ORCID 0009-0001-2523-700X](https://orcid.org/0009-0001-2523-700X)\
