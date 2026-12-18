@@ -1,0 +1,503 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1.1in]{geometry}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+\title[Positive R\'enyi dimension for multiplicatively invariant measures]{Positive upper R\'enyi dimension and coherent energy obstructions for multiplicatively invariant circle measures}
+
+\author{Shiwei Chen}
+\address{Nanjing Tech University, Nanjing 211816, China}
+\email{zabc@njtech.edu.cn}
+\thanks{ORCID: \href{https://orcid.org/0009-0001-2523-700X}{0009-0001-2523-700X}.}
+
+\subjclass[2020]{Primary 37A44, 37A35; Secondary 11J86, 11B30, 28A80}
+\keywords{Furstenberg's conjecture, multiplicatively invariant measures, R\'enyi dimension, zero entropy, Diophantine approximation on definable sets, additive energy}
+\date{December 18, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $p, r \ge 2$ be multiplicatively independent integers (not necessarily coprime), and let $\mu$ be a Borel probability measure on $\T = \R/\Z$ invariant under both $T_p(x) = px \bmod 1$ and $T_r(x) = rx \bmod 1$. Assuming neither positive entropy nor ergodicity, we prove that if $\mu$ has a nonzero continuous (atomless) component, then its upper R\'enyi dimensions satisfy $\overline{D}_q(\mu) > 0$ for every $0 < q < 1/2$, with uniform quantitative lower bounds $\overline{D}_q(\mu) \ge (\alpha - q/(1-q))/D(p,r,\alpha)$ for all $0 < \alpha < 1$. More generally, invariance under $j+1$ multiplicatively independent integers yields $\overline{D}_q(\mu) > 0$ for all $0 < q < j/(j+1)$. The proof combines uniform-cut coding with Habegger's Diophantine approximation theorem on globally subanalytic sets and a short-cycle conflict coloring. For $(p,r) = (2,3)$, an independent elementary argument using tolerant pseudoline incidences and rounded additive energy yields the explicit bound $\overline{D}_q(\mu) \ge \max\{0, (\frac{1}{2} - \frac{q}{1-q})/8, (\frac{263}{525} - \frac{q}{1-q})/16\}$, giving $\overline{D}_{1/3}(\mu) \ge 1/16800$ and positivity for all $q < 263/788$. We also derive conditional lower R\'enyi dimension bounds under polynomial Shannon entropy growth, establish unconditional divergence sieves for both unrestricted pinned connection energies and calibrated antisymmetric dyadic fields, and construct a projectively consistent family of finite-horizon continuous approximations demonstrating why a uniform atomlessness envelope is essential.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}
+
+Write $T_d x = dx \bmod 1$ on $\T = [0,1)$, and fix multiplicatively independent integers $p, r \ge 2$, possibly sharing common prime factors. Let $\mu$ be a Borel probability measure on $\T$ invariant under both $T_p$ and $T_r$. By the celebrated theorems of Rudolph~\cite{Rudolph1990} and Johnson~\cite{Johnson1992}, any ergodic jointly invariant measure with positive entropy for one map must be Lebesgue measure $\lambda_{\T}$. In contrast, Furstenberg's measure rigidity conjecture asserts that every continuous (atomless) ergodic jointly invariant measure is Lebesgue, and the zero-entropy regime has remained largely inaccessible; see, e.g.,~\cite{Host1995,Lindenstrauss2001,BLMV2009,Hochman2026}.
+
+For $m \ge 1$ and $0 \le u < p^m$, let $I_m^p(u) = [u/p^m, (u+1)/p^m)$ and $P_m(u) = \mu(I_m^p(u))$. Write $H_m = -\sum_u P_m(u)\log_2 P_m(u)$ for the Shannon entropy in bits, and for $0 < q < 1$ define the R\'enyi entropy and upper and lower R\'enyi dimensions by
+\[
+  H_q(m) = \frac{1}{1-q}\log_2 \sum_{u=0}^{p^m - 1} P_m(u)^q, \qquad
+  \overline{D}_q(\mu) = \limsup_{m \to \infty} \frac{H_q(m)}{m\log_2 p}, \qquad
+  \underline{D}_q(\mu) = \liminf_{m \to \infty} \frac{H_q(m)}{m\log_2 p}.
+\]
+Both $\overline{D}_q(\mu)$ and $\underline{D}_q(\mu)$ are independent of the integer base $p$: matching grids of comparable mesh splits each cell of one grid into boundedly many cells of their common refinement, shifting $H_q$ by $O(1)$ by concavity of $x \mapsto x^q$. We say that $\mu$ has a \emph{nonzero continuous part} if $\mu$ assigns positive mass to the complement of its countable set of atoms.
+
+\begin{theorem}\label{thm:main-renyi}
+Let $p, r \ge 2$ be multiplicatively independent integers, and let $\mu$ be a $T_p$- and $T_r$-invariant probability measure on $\T$ with a nonzero continuous part. Then
+\begin{equation}\label{eq:main-pos}
+  \overline{D}_q(\mu) > 0 \qquad \text{for every } 0 < q < \tfrac{1}{2}.
+\end{equation}
+More precisely, for every $0 < \alpha < 1$ there exists a finite constant $D = D(p, r, \alpha) > 0$, independent of $\mu$, such that
+\begin{equation}\label{eq:main-quant}
+  \overline{D}_q(\mu) \ge \frac{\alpha - q/(1-q)}{D}.
+\end{equation}
+More generally, if $\mu$ is invariant under $j+1$ multiplicatively independent integers $p, r_1, \dots, r_j \ge 2$, then $\overline{D}_q(\mu) > 0$ for every $0 < q < j/(j+1)$.
+\end{theorem}
+
+The proof of Theorem~\ref{thm:main-renyi} uses Matveev's lower bound on linear forms in logarithms~\cite{BMS2006} together with Habegger's Diophantine approximation theorem on globally subanalytic sets~\cite{Habegger2018}, which makes $D(p,r,\alpha)$ existential. For $(p,r) = (2,3)$, we provide an independent elementary proof using tolerant pseudoline incidences and a rounded additive energy bound (inspired by~\cite{ShkredovZhelezov2018,MRSS2019}) that produces explicit constants past $q = 1/3$.
+
+\begin{theorem}\label{thm:explicit-23}
+Let $\mu$ be a $T_2$- and $T_3$-invariant probability measure on $\T$ with a nonzero continuous part. Then for every $0 < q < 1$,
+\begin{equation}\label{eq:explicit-23}
+  \overline{D}_q(\mu) \ge \max\!\left\{0,\ \frac{\frac{1}{2} - \frac{q}{1-q}}{8},\ \frac{\frac{263}{525} - \frac{q}{1-q}}{16}\right\}.
+\end{equation}
+In particular, $\overline{D}_{1/3}(\mu) \ge 1/16800$, and $\overline{D}_q(\mu) > 0$ for all $q < 263/788$.
+\end{theorem}
+
+Reusing a single heavy-cell list across scales also yields conditional improvements for the lower R\'enyi dimension $\underline{D}_q(\mu)$ whenever Shannon entropy grows at least polynomially.
+
+\begin{corollary}\label{cor:liminf}
+Under the hypotheses of Theorem~\ref{thm:main-renyi}, let $\beta \in (0,1)$.
+\begin{enumerate}[leftmargin=2em]
+  \item If $\limsup_{m\to\infty} \frac{\log H_m}{\log m} = \beta$, then $\overline{D}_q(\mu) \ge \bigl(\alpha - (1-\beta)\frac{q}{1-q}\bigr)/D$ for every $0 < \alpha < 1$, giving $\overline{D}_q(\mu) > 0$ for $0 < q < 1/(2-\beta)$.
+  \item If $H_m = m^{\beta + o(1)}$, the same lower bound holds for $\underline{D}_q(\mu)$.
+  \item If $H_m \ge m^{\beta - o(1)}$ (for instance, if $\max_u P_m(u) \le 2^{-c m^\beta}$), then $\underline{D}_q(\mu) \ge \bigl(\alpha - \frac{1-\beta}{\beta}\frac{q}{1-q}\bigr)/D$, giving $\underline{D}_q(\mu) > 0$ for all $0 < q < \beta$.
+\end{enumerate}
+\end{corollary}
+
+In Sections~\ref{sec:pinned}--\ref{sec:counterexample} we specialize to $(p,r) = (2,3)$ and examine the antisymmetric connection-Dirichlet energy on dyadic step functions. Let $V_k$ be the space of real step functions on the dyadic grid of depth $k+1$ satisfying $g(x + 1/2) = -g(x)$. For a fixed $\psi \in V_l$ with imbalance $\Delta = \int \psi\,d\mu \ne 0$, define
+\[
+  E(g) = \int_{\T} (g - g \circ T_3)^2\,d\mu, \qquad
+  C_k(\psi) = \min_{\substack{g \in V_k \\ \int g\psi\,d\mu = 1}} E(g) \qquad (k \ge l).
+\]
+As shown in Section~\ref{sec:columns}, conditional reverse binary forecasts satisfy $\Delta^2 \sum_{k \ge l} C_k(\psi) \le 8\ln 3$ unconditionally. We establish two unconditional lower-bound sieves in the opposite direction and delineate the finite-horizon obstruction.
+
+\begin{theorem}\label{thm:sieves}
+Let $\mu$ be a $T_2$- and $T_3$-invariant probability measure on $\T$.
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{(Unrestricted pinned minimizer.)} If $\mu$ has a nonzero continuous part and $\Delta = \int \psi\,d\mu \ne 0$, then for every $0 < \kappa < 1/4$ and $k_s = \lfloor \kappa \log_2 s \rfloor$,
+  \begin{equation}\label{eq:pinned-sieve}
+    \sum_{s \text{ large}} 2^{s + k_s} C_{k_s}(\psi) = \infty.
+  \end{equation}
+  In particular, $C_k(\psi) > 0$ for all $k \ge l$, and for every $A > 4$ we have $C_k(\psi) > 2^{-2^{Ak}}$ for infinitely many $k$.
+  \item \emph{(Calibrated fields.)} If $\mu$ is atomless and $g_k \in V_k$ satisfies $g_k(x) \to 1$ $\mu$-almost surely, then
+  \begin{equation}\label{eq:cal-sieve}
+    \sum_{k \ge 1} 2^{\zeta k} E(g_k) = \infty \qquad \text{for every } \zeta > 2
+  \end{equation}
+  (and for every $\zeta > 1$ when $g_k$ takes values in $\{-1,1\}$). At zero entropy rate, the reverse conditional forecasts $g_k$ satisfy both~\eqref{eq:cal-sieve} and $\sum_{k \ge 0} E(g_k) \le 8\ln 3$, and obey the exact orthogonal decomposition $E(g_k) = \Delta^2 C_k(\psi) + E(g_k - \Delta h_k)$ for any minimizer $h_k$ of $C_k(\psi)$.
+  \item \emph{(Finite-relaxation counterexample.)} There exists a single $T_2, T_3$-invariant measure $\mu_*$ with full support, imbalance $1/2$, $H_m \asymp \log(m+1)$, $D_q(\mu_*) = 1$ for all $0 < q < 1$, and $C_k(\psi) \asymp 2^{-k}/(k+1)$, such that for every finite horizon $h \ge 1$, the exact $6^h$-grid table of $\mu_*$ (including all finite commuting identities) is realized by an absolutely continuous probability measure $\nu_h$ with total variation invariance error $\sup_E |(T_i)_*\nu_h(E) - \nu_h(E)| \le 1/h$ ($i = 2,3$), while $\mu_*$ itself is purely atomic.
+\end{enumerate}
+\end{theorem}
+
+The companion script \texttt{verify\_certificates.py} checks the finite arithmetic, incidence-trace identities, group-algebra Parseval bounds, nested grid tables, exact rational Gaussian elimination for $C_k(\psi)$ through $k=5$, and commuting rectangle inequalities in pure exact integer and rational arithmetic.
+
+\section{Uniform-cut coding from a single heavy-cell list}\label{sec:coding}
+
+Put $\theta = \log_p r \notin \Q$, $N = 2^s$, and $B = \lfloor N / (4(1+\theta)) \rfloor$. For every integer $n \ge N$ and $0 \le b < B$, consider the $B$ readings
+\[
+  Y_{n,b}(x) = T_p^{n - 2 - \lfloor b\theta \rfloor} T_r^b x, \qquad u_b = p^{\{b\theta\}} \in [1, p).
+\]
+For all sufficiently large $s$, every exponent $n - 2 - \lfloor b\theta \rfloor$ is nonnegative. If $x, y \in [0,1)$ satisfy $p^{-n-1} \le x - y \le p^{-n}$, then the unreduced differences between $Y_{n,b}(x)$ and $Y_{n,b}(y)$ equal
+\begin{equation}\label{eq:unreduced}
+  c\, u_b, \qquad c = (x - y)p^{n-2} \in [p^{-3}, p^{-2}],
+\end{equation}
+which lie in $[p^{-3}, p^{-1}) \subset (0, 1/2)$. Notice that $Y_{n,b}(x) = Y_{N,b}(T_p^{n-N} x)$ for all $n \ge N$, and
+\[
+  T_r Y_{n,b} = T_p^{\lfloor (b+1)\theta \rfloor - \lfloor b\theta \rfloor} Y_{n,b+1}.
+\]
+
+Given a list $\mathcal{L}_s$ of $L_s$ cells of mesh $\delta_s = p^{-m_s}$, we say that the \emph{pair bound} holds for $(L_s, m_s)$ if, for all sufficiently large $s$, every choice of $c \in [p^{-3}, p^{-2}]$ and $x, y \in \T$ with $Y_{n,b}(x) - Y_{n,b}(y) \equiv c u_b \pmod 1$ allows both $Y_{n,b}(x)$ and $Y_{n,b}(y)$ to fall in $\bigcup \mathcal{L}_s$ for at most $B/4$ indices $b \in \{0,\dots,B-1\}$.
+
+\begin{lemma}\label{lem:coding}
+Suppose $(L_s, m_s)$ satisfies the pair bound. Let $\mathcal{L}_s$ be a list of $L_s$ cells of mesh $p^{-m_s}$ maximizing $\mu(\bigcup \mathcal{L}_s)$, and put $t_s = 1 - \mu(\bigcup \mathcal{L}_s)$. Define $F_{s,n}$ as the set of $x \in \T$ for which the fraction of indices $0 \le b < B$ with $Y_{n,b}(x) \notin \bigcup \mathcal{L}_s$ is at least $3/8$. Then:
+\begin{enumerate}[leftmargin=2em]
+  \item For every $n \ge N = 2^s$, $\mu(F_{s,n}) = a_s \le \frac{8}{3}t_s$ is independent of $n$.
+  \item Writing $h_2$ for binary entropy, for every integer $M > N$,
+  \begin{equation}\label{eq:entropy-step}
+    H_M \le H_N + 1 + (M - N)\bigl(h_2(a_s) + a_s \log_2 p\bigr).
+  \end{equation}
+  \item If $\mu$ has a nonzero continuous part, then
+  \begin{equation}\label{eq:tail-div}
+    \sum_{s \ge 1} 2^s t_s = \infty.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Because $Y_{n,b}(x) = Y_{N,b}(T_p^{n-N} x)$ and $\mu$ is $T_p$-invariant, the distribution of the missed fraction is independent of $n \ge N$, and its expectation equals $t_s$ by joint invariance of $\mu$. Markov's inequality gives $\mu(F_{s,n}) = a_s \le \frac{8}{3}t_s$.
+
+Moreover, two points $x, y \notin F_{s,n}$ cannot satisfy $p^{-n-1} \le |x-y| \le p^{-n}$, since otherwise the fraction of rows $b$ where both $Y_{n,b}(x)$ and $Y_{n,b}(y)$ land in $\bigcup \mathcal{L}_s$ would exceed $1 - 2(3/8) = 1/4$, contradicting the pair bound.
+
+To prove~\eqref{eq:entropy-step}, encode a point $x \in [0,1)$ from depth $N$ to depth $M$ inductively. Start with the depth-$N$ cell $J_N$ containing $x$ (length $p^{-N}$). Given an interval $J_n$ of length at most $p^{-n}$ containing $x$ ($N \le n < M$), first report the indicator $1_{F_{s,n}}(x)$. If $x \in F_{s,n}$, split $J_n$ into $p$ equal subintervals of length $\le p^{-n-1}$ and report which subinterval contains $x$ (costing $\log_2 p$ bits). If $x \notin F_{s,n}$, let $G_n = J_n \setminus F_{s,n}$; by the separation property just proved, $\diam(G_n) \le p^{-n-1}$, so $G_n$ is contained in the deterministic interval $J_{n+1} = [\inf G_n, \min(1, \inf G_n + p^{-n-1})]$ of length at most $p^{-n-1}$ (costing $0$ extra bits). At the terminal depth $M$, the interval $J_M$ of length $\le p^{-M}$ meets at most two half-open $p$-adic cells of depth $M$, so at most $1$ final bit specifies the depth-$M$ cell of $x$. Summing conditional entropies via the chain rule yields~\eqref{eq:entropy-step}.
+
+For~\eqref{eq:tail-div}, run the same code indefinitely, using list $\mathcal{L}_s$ on each shell $2^s \le n < 2^{s+1}$. If $\sum_s 2^s t_s < \infty$, then $\sum_{n \ge 1} \mu(F_{s(n),n}) = \sum_s 2^s a_s < \infty$, so by the Borel--Cantelli lemma $\mu$-almost every $x$ experiences only finitely many bad flags. The set of codes with finitely many bad flags is countable, and each code determines a nested sequence of intervals of length $\le p^{-n} \to 0$, hence at most one point. Thus $\mu$ would be purely atomic, contradicting the hypothesis.
+\end{proof}
+
+\section{Nearly linear list size via definable approximations and short cycles}\label{sec:definable}
+
+By Matveev's lower bound on linear forms in two logarithms~\cite[Theorem~9.4]{BMS2006}, since $p, r \ge 2$ are multiplicatively independent, there exist constants $c_0 > 0$ and $\tau < \infty$ depending only on $(p,r)$ such that
+\begin{equation}\label{eq:matveev}
+  \|j\theta\|_{\R/\Z} \ge c_0 j^{-\tau} \qquad \text{for all } j \ge 1.
+\end{equation}
+For $(p,r) = (2,3)$, Rhin's irrationality measure~\cite{Rhin1987} (see also~\cite[Section~1.2]{FQQ2023}) allows taking $\tau = 8$.
+
+We also invoke Habegger's approximation theorem on definable sets~\cite[Theorem~6]{Habegger2018} in the following form: for any fixed compact globally subanalytic set $X \subset \R^N$ (definable in $\R_{\mathrm{an}}$) and any $\epsilon > 0$, there exist constants $c_1 \ge 1$ and $\eta \in (0, 1]$ such that for all $\lambda \ge 1/\eta$ and $T \ge 1$, the points of $X$ within max-norm distance $c_1^{-1} T^{-\lambda}$ of rational vectors in $\Q^N$ of coordinate Weil height at most $T$ are covered by the $T^{-\eta\lambda}$-neighborhoods of at most $c_1 T^\epsilon$ connected sets $U \subset X$, where each $U$ is open in the nonsingular locus of a real algebraic set of dimension $\dim U$ (hence a connected embedded real-analytic submanifold of $\R^N$).
+
+\subsection{Constancy on real-algebraic pieces}
+
+\begin{lemma}\label{lem:alg-patch}
+Let $U$ be a connected open subset of the nonsingular locus of a real algebraic set, and let $v_1,\dots,v_h$ be rational functions without poles on $U$ such that $v_1 \equiv 0$ and $\sum_{i=1}^h \sigma_i p^{v_i} = 0$ on $U$ for fixed signs $\sigma_i \in \{-1,1\}$. If $y^* \in U$ satisfies $\sum_{i \in J} \sigma_i p^{v_i(y^*)} \ne 0$ for every nonempty proper subset $J \subsetneq \{1,\dots,h\}$, then every $v_i$ is constant on a neighborhood of $y^*$ in $U$.
+\end{lemma}
+
+\begin{proof}
+If $\dim U = 0$ there is nothing to prove. Otherwise, near $y^*$ a linear projection onto $\dim U$ coordinates gives nonsingular real-algebraic local coordinates $w$ in which the local inverse has real-analytic algebraic components by the real-analytic implicit function theorem. If some $v_i$ is nonconstant near $y^*$, pick a straight line $w(s) = w^* + s\xi$ in local coordinates along which its first nonvanishing homogeneous Taylor term is nonzero. Restricting along this line turns $v_1,\dots,v_h$ into $1$-variable real-analytic algebraic germs at $s = 0$, not all constant.
+
+We check directly that exponentials $\exp(f_1),\dots,\exp(f_m)$ of $1$-variable algebraic analytic germs with pairwise nonconstant differences $f_i - f_j$ are linearly independent over algebraic meromorphic germs. Take a shortest nontrivial relation $\sum_{i=1}^m a_i(s)\exp(f_i(s)) = 0$ ($m \ge 2$). Dividing by $a_1\exp(f_1)$ (at nearby regular points where $a_1 \ne 0$) and differentiating yields $\sum_{i=2}^m (b_i' + b_i(f_i - f_1)')\exp(f_i - f_1) = 0$ with algebraic meromorphic coefficients $b_i = a_i/a_1$. By minimality of $m$, $b_2' + b_2(f_2 - f_1)' = 0$, so $\exp(f_2 - f_1)$ is a nonzero constant multiple of $b_2^{-1}$, hence algebraic. Composing near a regular point with the local algebraic inverse of the nonconstant germ $f_2 - f_1$ makes $\exp(z)$ algebraic, contradicting the fact that any polynomial identity $\sum_j P_j(z)e^{jz} = 0$ extends analytically to $\R$ and fails as $z \to +\infty$ upon dividing by the highest exponential.
+
+Grouping the exponents $(\ln p)v_i$ along the line by equivalence classes with constant pairwise differences forces each equivalence class to have zero signed sum at $s = 0$. Since no nonempty proper subsum vanishes at $y^*$, there is only one class, containing $v_1 \equiv 0$; hence every $v_i$ is constant along the line, contradiction.
+\end{proof}
+
+\subsection{Uniform sparsity of short approximate additive relations}
+
+\begin{lemma}\label{lem:sparsity}
+Fix an integer $H \ge 2$ and $\epsilon > 0$. There exist strictly increasing positive exponents $M_1 < M_2 < \dots < M_H$, depending only on $(p, r, H, \epsilon)$, such that for every $2 \le h \le H$, every sign pattern $\sigma \in \{-1,1\}^h$, and every fixed anchor index $0 \le b_1 < B$, at most $O(B^\epsilon)$ ordered tuples $(b_2,\dots,b_h)$ of distinct indices in $\{0,\dots,B-1\} \setminus \{b_1\}$ satisfy
+\begin{equation}\label{eq:short-rel}
+  \left|\sum_{i=1}^h \sigma_i u_{b_i}\right| \le B^{-M_h}, \qquad
+  \left|\sum_{i \in J} \sigma_i u_{b_i}\right| > B^{-M_{|J|}}
+  \quad (\varnothing \ne J \subsetneq \{1,\dots,h\}),
+\end{equation}
+with implicit constant uniform in $B$ and $b_1$.
+\end{lemma}
+
+\begin{proof}
+Set $M_1 = 1$, and proceed by induction on $h \ge 2$. If all $\sigma_i$ have the same sign, then $|\sum \sigma_i u_{b_i}| \ge h > B^{-M_h}$ gives zero tuples automatically. Assume the signs are mixed, and fix a large integer $C > 4 + 2\theta$. Let $\widetilde{X}$ be the compact set of tuples $(t, x_2,\dots,x_h, z_2,\dots,z_h, v_2,\dots,v_h) \in [0,1] \times [-C,C]^{2(h-1)} \times [-2,2]^{h-1}$ satisfying
+\begin{equation}\label{eq:suban-set}
+  v_1 = 0, \qquad t v_i = \theta x_i - z_i \ (2 \le i \le h), \qquad \sum_{i=1}^h \sigma_i p^{v_i} = 0.
+\end{equation}
+Let $X \subset [0,1] \times [-C,C]^{2(h-1)}$ be the coordinate projection of $\widetilde{X}$ obtained by projecting out $(v_2,\dots,v_h)$. Since $\widetilde{X}$ is compact and definable in $\R_{\mathrm{an}}$, $X$ is compact and globally subanalytic, and depends only on $(p,r,h,\sigma,C)$ (not on $B$ or $b_1$).
+
+Let $c_1 \ge 1$ and $\eta \in (0, 1]$ be the constants from Habegger's theorem for $(X, \epsilon)$. Choose $\lambda \ge 1/\eta$ with $\eta\lambda > 3 + \max(\tau, M_{h-1})$, and set $M_h > \max(\lambda, M_{h-1}+1)$ (taking the maximum over all finitely many mixed sign patterns $\sigma \in \{-1,1\}^h$).
+
+Given a tuple $(b_1,\dots,b_h)$ satisfying~\eqref{eq:short-rel}, form the rational vector $q = (t, x_2,\dots,x_h, z_2,\dots,z_h)$ with
+\[
+  t = B^{-1}, \qquad x_i = \frac{b_i - b_1}{B}, \qquad z_i = \frac{\lfloor b_i\theta \rfloor - \lfloor b_1\theta \rfloor}{B}.
+\]
+Its coordinate Weil heights are at most $T \coloneqq CB$, and $v_i = (\theta x_i - z_i)/t = \{b_i\theta\} - \{b_1\theta\} \in (-1,1)$. Dividing~\eqref{eq:short-rel} by $u_{b_1} \in [1,p)$ gives $|\sum_{i=1}^h \sigma_i p^{v_i}| \le B^{-M_h}$. Because $\frac{d}{dv} p^v \ge p^{-2}\ln p$ on $[-2,2]$, perturbing $v_2$ alone by $O(B^{-M_h})$ solves $\sum \sigma_i p^{v_i} = 0$ inside $[-2,2]$, shifting $z_2$ by $O(B^{-1-M_h})$ and producing a point $x^{\mathrm{pert}} \in X$ with $|x^{\mathrm{pert}} - q| = O(B^{-1-M_h}) < c_1^{-1} T^{-\lambda}$ for all large $B$.
+
+By Habegger's theorem, $x^{\mathrm{pert}}$ lies within $T^{-\eta\lambda}$ of a point $y^* \in U$ in one of at most $c_1 T^\epsilon = O(B^\epsilon)$ connected real-algebraic patches $U \subset X$. Since $\eta\lambda > 3$, for large $B$ we have $t(y^*) > 1/(2B) > 0$, and because $\eta \in (0,1]$ implies $M_h > \lambda \ge \eta\lambda$, the rational functions $v_i(y) = (\theta x_i - z_i)/t$ on $U \cap \{t > 0\}$ satisfy $|v_i(y^*) - v_i| = O(B^{1-\eta\lambda})$. Since $\eta\lambda - 1 > 2 + M_{h-1}$ and every proper subsum at $(v_1,\dots,v_h)$ exceeds $p^{-1}B^{-M_{h-1}}$, no nonempty proper subsum vanishes at $y^*$. By Lemma~\ref{lem:alg-patch}, each $v_i$ is constant, say $v_i \equiv v_i^*$, on a neighborhood of $y^*$ in $U \cap \{t > 0\}$. The ambient linear functions $\theta x_i - z_i - v_i^* t$ restrict to globally real-analytic functions on the entire connected real-analytic manifold $U$ and vanish on an open neighborhood of $y^*$, hence vanish identically on $U$ by the identity theorem (even if $U$ meets $\{t = 0\}$).
+
+Consequently, any two tuples $(b_2,\dots,b_h)$ and $(b'_2,\dots,b'_h)$ with the same anchor $b_1$ associated to the same block $U$ satisfy $|\{b_i\theta\} - \{b'_i\theta\}| = O(B^{1-\eta\lambda})$ for every $i \ge 2$. If the two tuples differ at some coordinate $i$, then~\eqref{eq:matveev} yields $|\{b_i\theta\} - \{b'_i\theta\}| \ge \|(b_i - b'_i)\theta\|_{\R/\Z} \ge c_0 B^{-\tau}$, impossible for large $B$ because $\eta\lambda - 1 > \tau$. Hence each of the $O(B^\epsilon)$ blocks accounts for at most one tuple.
+\end{proof}
+
+\subsection{Short-cycle coloring and proof of Theorem~\ref{thm:main-renyi}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-renyi}]
+Given $0 < \alpha < 1$, choose an integer $d \ge 2$ and $\epsilon > 0$ such that $\epsilon + \alpha(1 + 1/d) < 1$. Apply Lemma~\ref{lem:sparsity} with $H = 2d$ to obtain exponents $M_1 < \dots < M_{2d}$, and fix $D = D(p,r,\alpha) > M_{2d}$. Put $L_s = \lfloor B^\alpha \rfloor$ and $m_s = \lceil D s / \log_2 p \rceil$, so $\delta_s = p^{-m_s} \le 2^{-Ds} < B^{-D}$.
+
+Form a conflict graph on $\{0,\dots,B-1\}$ by placing an edge between every pair of distinct indices appearing together in any tuple satisfying~\eqref{eq:short-rel} for some $2 \le h \le 2d$ and $\sigma \in \{-1,1\}^h$. Since permuting any vertex to first position preserves~\eqref{eq:short-rel}, every vertex has degree $O(B^\epsilon)$, so greedy coloring partitions $\{0,\dots,B-1\}$ into $O(B^\epsilon)$ independent color classes. Within a single color class, no nonempty signed sum of at most $2d$ distinct labels $u_b$ can have absolute value $\le B^{-M_{2d}}$: otherwise an inclusion-minimal nonempty subset $I_0$ with $|\sum_{b \in I_0} \sigma_b u_b| \le B^{-M_{|I_0|}}$ has $|I_0| \ge 2$ (as $u_b \ge 1 > B^{-1} = B^{-M_1}$), hence satisfies~\eqref{eq:short-rel} and induces a conflict edge.
+
+Now let $\mathcal{L}_s$ be any list of $L_s$ cells of mesh $\delta_s$. Whenever $Y_{n,b}(x)$ and $Y_{n,b}(y)$ both fall in cells of $\mathcal{L}_s$ with left endpoints $x_{\mathrm{cell}}, y_{\mathrm{cell}}$,~\eqref{eq:unreduced} yields $w \in \{0,1\}$ such that
+\begin{equation}\label{eq:cell-approx}
+  |x_{\mathrm{cell}} + w - y_{\mathrm{cell}} - c u_b| \le 2\delta_s.
+\end{equation}
+Partition the passing rows $b$ by their color class ($O(B^\epsilon)$ classes) and wrap value $w \in \{0,1\}$. In each class, form a bipartite graph on two copies of $\mathcal{L}_s$ by connecting $x_{\mathrm{cell}}$ to $y_{\mathrm{cell}}$ with edge label $b$ (at most one edge per row $b$). Along any cycle of length $2k \le 2d$ (including a parallel pair at $2k=2$), the alternating sum of $x_{\mathrm{cell}} + w - y_{\mathrm{cell}}$ cancels identically, leaving
+\[
+  \left|\sum_{j=1}^k (u_{b_j} - u_{b'_j})\right| \le \frac{4k\delta_s}{c} \le 4d p^3 B^{-D} < B^{-M_{2d}}
+\]
+for large $s$, contradicting color independence. Thus each bipartite graph is simple of girth $> 2d$ on $v = 2L_s$ vertices. Repeatedly pruning vertices of degree $< e/v$ leaves a nonempty subgraph of minimum degree $\ge e/v$ (if $e > 0$); when $e/v \ge 2$, nonbacktracking paths of length $\le d$ from a root have distinct endpoints, so $v \ge (e/v - 1)^d$ and hence $e \le 2v^{1+1/d}$. Summing over $2$ wraps and $O(B^\epsilon)$ colors bounds the total number of double passes by $O(B^{\epsilon + \alpha(1+1/d)}) = o(B) \le B/4$.
+
+Thus the pair bound holds, and Lemma~\ref{lem:coding} yields $\sum_s 2^s t_s = \infty$. For any probability vector $(p_i)$ with top-$L$ tail $t = \sum_{i > L} p_i > 0$, every $i > L$ satisfies $p_i \le (S_q / L)^{1/q}$ where $S_q = \sum_j p_j^q$, whence $t = \sum_{i>L} p_i^q p_i^{1-q} \le S_q^{1/q} L^{-(1-q)/q}$, or equivalently
+\begin{equation}\label{eq:renyi-tail}
+  H_q \ge \log_2 L + \frac{q}{1-q}\log_2 t.
+\end{equation}
+From~\eqref{eq:tail-div}, for every $\gamma > 0$ we have $t_s \ge 2^{-(1+\gamma)s}$ infinitely often. Substituting $\log_2 L_s = \alpha s + O(1)$ and $m_s \log_2 p = Ds + O(1)$ into~\eqref{eq:renyi-tail} and letting $\gamma \downarrow 0$ proves~\eqref{eq:main-quant}, and choosing $\alpha \in (q/(1-q), 1)$ proves~\eqref{eq:main-pos}.
+
+Finally, suppose $\mu$ is invariant under $j+1$ multiplicatively independent integers $p, r_1, \dots, r_j \ge 2$. Put $\boldsymbol{\theta} = (\log_p r_1,\dots,\log_p r_j)$, $K = \lfloor N / (4(1+\sum_{i=1}^j \theta_i)) \rfloor$, $B = K^j$, and index readings by $\mathbf{b} \in \{0,\dots,K-1\}^j$ with $b\theta$ replaced by $\mathbf{b}\cdot\boldsymbol{\theta}$ and $r^b$ by $\prod_{i=1}^j r_i^{b_i}$. Lemma~\ref{lem:coding} holds verbatim with the same shell cost $N = 2^s$. By Matveev's bound applied to the fixed $j+1$ bases, nonzero integer vectors $\mathbf{m}$ of max-norm $\le 2K$ satisfy $\|\mathbf{m}\cdot\boldsymbol{\theta}\|_{\R/\Z} \gg K^{-\tau''} = B^{-\tau'}$. Replacing $x_i$ in~\eqref{eq:suban-set} by $\mathbf{x}_i = (\mathbf{b}^{(i)} - \mathbf{b}^{(1)})/B \in [-1,1]^j$ with box constant $C > 4 + 2\sum_{i=1}^j \theta_i$ keeps all rational heights at most $CB$. Taking $L_s = \lfloor B^\alpha \rfloor$ and $m_s = \lceil D\log_p B \rceil$ ($D > M_{2d}$) gives $\log_2 B = j s + O(1)$, so~\eqref{eq:tail-div} and~\eqref{eq:renyi-tail} yield $\overline{D}_q(\mu) \ge (\alpha - \frac{q}{j(1-q)})/D > 0$ for every $0 < q < j/(j+1)$.
+\end{proof}
+
+\begin{remark}
+In \texttt{verify\_certificates.py} (\texttt{packet\_case}), the non-coprime pair $(p,r) = (6,12)$ exhibits $45$ genuine uncolored $4$-term collisions already within $0 \le b < 64$, including $u_{43} + u_{44} = u_{47} + u_{48} = 536870912/129140163$. This shows that the conflict-coloring step above is genuinely necessary even for multiplicatively independent bases.
+\end{remark}
+
+\section{An explicit bound past $q = 1/3$ for $\times 2, \times 3$}\label{sec:explicit}
+
+In this section set $p = 2$, $r = 3$, $\theta = \log_2 3$, and $\tau = 8$ in~\eqref{eq:matveev}. Let $A_0 = \{u_b : 0 \le b < B\}$ and $A = A_0 A_0 / A_0$. Every fixed bounded product/quotient $A_0^{k_1}/A_0^{k_2}$ consists of numbers $2^{j\theta - a} \in (2^{-k_2}, 2^{k_1})$ with $|j| = O(B)$, so it has size $O(B)$ (with $B \le |A| \ll B$) and pairwise spacing $\gg B^{-\tau}$ by~\eqref{eq:matveev}. Fix $D > 2\tau = 16$ so that $\delta = \delta_s = 2^{-m_s} = o(B^{-2\tau})$.
+
+\subsection{Tolerant incidences and rounded additive energy}
+
+\begin{lemma}\label{lem:tolerant-st}
+Suppose $v$ planar points lie in vertical columns spaced horizontally by at least $w$, with ordinates within each column spaced by at least $\delta$, and suppose $l$ lines have distinct slopes spaced by at least $w'$, with intercepts at each slope spaced by at least $\delta$. Fix $C \ge 1$ and suppose $4(C+1)\delta < w w'$. Then the number of point-line pairs with vertical discrepancy at most $C\delta$ is $O_C((vl)^{2/3} + v + l)$.
+\end{lemma}
+
+\begin{proof}
+Splitting ordinates within each column and intercepts within each slope into $O_C(1)$ classes by cyclic rank modulus $\lceil 10(C+1) \rceil + 1$, we may assume both vertical spacings exceed $10(C+1)\delta$. Each line is then incident to at most one point per column. For each line, snap its ordinate at a column to the incident point if one exists (moving it by $\le C\delta$), and otherwise perturb its ordinate generically by $< \delta$ to avoid all points and accidental ties; connect consecutive column ordinates linearly. Parallel lines retain their strict vertical order (vertical gap $> 8(C+1)\delta$). For two lines of distinct slopes ($\Delta m \ge w'$), across consecutive columns ($\Delta x \ge w$) the perturbed vertical difference $\tilde\ell_2(x_k) - \tilde\ell_1(x_k)$ changes by at least $w w' - 4(C+1)\delta > 0$, hence is strictly increasing in $k$. Therefore any two paths intersect at most once (either at one vertex or inside one slab, never both).
+
+Retaining only segments along each path between consecutive incident vertices yields a simple drawing with $e \ge I - l$ edges and at most $l^2$ crossing pairs, where no vertex lies in an edge interior and adjacent edges do not cross. Deleting one edge per crossing produces a simple planar graph, so every vertex-induced subgraph satisfies $e' \le 3v' + \mathrm{cr}'$. Sampling vertices independently with probability $u \in (0,1]$ yields $u^2 e \le 3uv + u^4 l^2$; choosing $u = 6v/e$ when $e > 6v$ gives $e = O((vl)^{2/3} + v)$, completing the proof.
+\end{proof}
+
+\begin{lemma}\label{lem:energy}
+Set $S = \{\lfloor a/\delta \rfloor : a \in A\}$ and $n = |S| \asymp B$. Write $r(d) = r_{S-S}(d)$ and $E = \sum_d r(d)^2$. Then $E \le n^{62/25 + o(1)}$, and the number of quadruples $(a_1,a_2,a_3,a_4) \in A^4$ satisfying $|(a_1 - a_2) - (a_3 - a_4)| = O(\delta)$ is $O(E)$.
+\end{lemma}
+
+\begin{proof}
+For any finite nonempty $X \subset \Z$ and $t \ge 1$, let $Y_t = \{y \in \Z : r_{S+X}(y) \ge t\}$ and $Z = |Y_t|$. Form points $(az, \delta y)$ with $a \in A$, $z \in A$, $y \in Y_t$ (lying in columns $AA$ with horizontal spacing $w \gg B^{-\tau}$, total $v \ll nZ$) and lines $Y = (1/z)X + \delta x$ with $z \in A$, $x \in X$ (slope spacing $w' \gg B^{-\tau}$, total $l = n|X|$). Each representation $y = s + x$ ($s = \lfloor a/\delta \rfloor$) and each $z \in A$ creates a distinct incidence of vertical error $|\delta(s+x) - (a + \delta x)| < \delta$. Since $\delta = o(ww')$, Lemma~\ref{lem:tolerant-st} yields $ntZ \ll (n^2 Z |X|)^{2/3} + nZ + n|X|$, whence
+\begin{equation}\label{eq:level-bound}
+  |\{y : r_{S+X}(y) \ge t\}| \ll \frac{n|X|^2}{t^3}
+\end{equation}
+(using $Z \le n|X|/t$ for $t = O(1)$, and $t^2 \le n|X|$ whenever $Z \ge 1$). Summing~\eqref{eq:level-bound} dyadically yields $E_3 = \sum_d r(d)^3 \ll n^3 \log(2n)$, and splitting at $t = \sqrt{|X|}$ yields $\sum_y r_{S+X}(y)^2 \ll n|X|^{3/2}$.
+
+In the rest of this proof, $\lesssim$ absorbs factors of $\log^{O(1)}(2n)$. Pick a dyadic symmetric level set $P = \{d : \Delta_0 \le r(d) < 2\Delta_0\}$ with $P_0 = |P|$ and $E \lesssim P_0 \Delta_0^2$. Define matrices $M_{ab} = 1_P(a-b)$ and $R_{ab} = r(a-b)$ indexed by $S$. Then $R \succeq 0$ (as the Gram matrix of translates of $1_S$) and $R \ge \Delta_0 M$ entrywise. Taking absolute values of a unit eigenvector for the top eigenvalue $\xi$ of $M$ yields a nonnegative unit eigenvector with $\xi \ge P_0\Delta_0 / n$ (testing on the constant vector). Expanding $\tr(M^2 R)$ in an eigenbasis of $M$ gives $\tr(M^2 R) \ge \Delta_0 \xi^3 \ge P_0^3 \Delta_0^4 / n^3$.
+
+On the other hand, writing $T(d,e) = |S \cap (S+d) \cap (S+e)|$, we have $\sum_{d,e} T(d,e)^2 = E_3$, so Cauchy--Schwarz gives
+\[
+  \tr(M^2 R) = \sum_{d,e \in P} T(d,e) r(d-e)
+  \le E_3^{1/2}\left(\sum_z r(z)^2 r_{P-P}(z)\right)^{1/2}.
+\]
+Applying Cauchy--Schwarz again with $r_{P-P}(z) \le P_0$ and $\sum_z r(z) r_{P-P}(z) = \sum_y r_{S+P}(y)^2 \ll n P_0^{3/2}$ yields
+\[
+  \sum_z r(z)^2 r_{P-P}(z) \le (P_0 E_3)^{1/2} \left(\sum_y r_{S+P}(y)^2\right)^{1/2} \lesssim n^2 P_0^{5/4},
+\]
+and hence $P_0^3 \Delta_0^4 / n^3 \lesssim n^{5/2} P_0^{5/8}$, i.e., $P_0^{19/8} \Delta_0^4 \lesssim n^{11/2}$. Substituting $P_0 \gtrsim E/\Delta_0^2$ gives $E^{19/8} \lesssim n^{11/2}\Delta_0^{3/4}$, and substituting $\Delta_0 \lesssim E_3/E \lesssim n^3/E$ yields $E^{25/8} \lesssim n^{31/4}$, i.e., $E \lesssim n^{62/25}$. Finally, flooring any approximate quadruple in $A^4$ forces $(s_1 - s_2) - (s_3 - s_4) = h$ for a bounded integer $h$, giving at most $\sum_{|h|\le H_1}\sum_j r(j)r(j+h) \le (2H_1+1)E = O(E)$ quadruples.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:explicit-23}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:explicit-23}]
+First note that for $D > \tau = 8$, the separation~\eqref{eq:matveev} ensures that each ordered cell pair $(x_{\mathrm{cell}}, y_{\mathrm{cell}})$ satisfies~\eqref{eq:cell-approx} for at most one row $b$ per wrap, so $L_s = \lfloor \sqrt{B}/2 \rfloor$ satisfies the pair bound and yields the middle term $(\frac{1}{2} - \frac{q}{1-q})/8$ via Lemma~\ref{lem:coding} and~\eqref{eq:renyi-tail}.
+
+Now let $D > 16$, $0 < \epsilon < 1/1050$, and $K = \lceil B^{1/2+\epsilon} \rceil$. Suppose for contradiction that a positive proportion of rows $b$ satisfy~\eqref{eq:cell-approx} using at most $K$ endpoints on each side. Fix one wrap $w \in \{0,1\}$ retaining $\gg B$ edges and absorb $w$ into the left endpoints. Group endpoints on each side into bins of width $w_{\mathrm{bin}} = c_2 B^{-\tau}$ with $c_2 > 0$ small enough that at most one edge occurs per bin pair (by separation of $c u_b$). Retain one parity of bins on each side keeping $\gg B$ edges, so distinct retained bins are separated by $\ge w_{\mathrm{bin}}$. Choosing one original vertex uniformly and independently from each occupied bin (of sizes $m_i, n_j$), the expected number of surviving edges is
+\[
+  \sum_{(i,j)\text{ occupied}} (m_i n_j)^{-1}
+  \ge \frac{(\#\text{occupied})^2}{\sum_{(i,j)\text{ occupied}} m_i n_j} \gg \frac{B^2}{K^2}.
+\]
+Fix a selection attaining $e \gg B^2/K^2$ edges. The surviving vertices are $w_{\mathrm{bin}}$-separated within each side, and all $e$ edge labels $h \in A_0$ are distinct.
+
+Since $\epsilon < 1/1050$, $e/K \gg B^{1/2-3\epsilon} \to \infty$. By Cauchy--Schwarz there are $\gg e^2/K$ ordered triples $(y, x_1, x_2)$ where $y$ is a common neighbor of distinct right vertices $x_1 \ne x_2$. Discarding pairs $(x_1, x_2)$ with fewer than $c_3 e^2/K^3$ common neighbors ($c_3$ small) retains $\gg e^2/K$ triples. Record the exact ratio $v = h_2/h_1$ of the edge labels $(h_1, h_2) \in A_0^2$ of each triple.
+
+We claim at most $O(K^4 \log(2K))$ ordered pairs of retained triples share the same ratio $v$. If $(y,x_1,x_2)$ and $(y',x'_1,x'_2)$ have $h_2/h_1 = h'_2/h'_1$, then with slope $\lambda = h'_1/h_1 = h'_2/h_2 \in A_0/A_0 \subset (1/2, 2)$ and rounded intercept $b_0 \in \delta\Z$ near $y' - \lambda y$, all three points $(y, y')$, $(x_1, x'_1)$, and $(x_2, x'_2)$ lie within vertical error $O(\delta)$ of the line $Y = \lambda X + b_0$. Applying Lemma~\ref{lem:tolerant-st} separately to the left and right vertex-pair grids (of size $\le K^2$, with spacing $w_{\mathrm{bin}} w' \gg B^{-2\tau} \gg \delta$) gives $O(K^4/t^3 + K^2/t)$ lines $\gamma$ with incidence count $l_\gamma \ge t$ for $t$ above a constant, while vertical separation gives $l_\gamma \le K$. For bounded $t$, each point and slope allow $O(1)$ intercepts, giving total bounded-count incidences $O(B K^2) < O(K^4)$ since $K > B^{1/2}$. Dyadic summation gives $\sum_\gamma l_\gamma^3 \ll K^4\log(2K)$ on each grid, and H\"older's inequality bounds the mixed pair count by $O(K^4\log(2K))$.
+
+By Cauchy--Schwarz, the number of distinct ratios $v$ is $\gg e^4/(K^6 \log(2K))$. Fix one representative triple $T_v = (y, x_1, x_2)$ with labels $(h_1, h_2)$ for each $v$. Every alternative common neighbor $\tilde{y}$ of $(x_1, x_2)$ with labels $(\tilde{h}_1, \tilde{h}_2)$ satisfies
+\[
+  1 - v = \frac{\tilde{h}_1}{h_1} - \frac{\tilde{h}_2}{h_1} + O(\delta).
+\]
+Multiplying by any $a \in A_0$ yields an approximate quadruple $(a, av, a\tilde{h}_1/h_1, a\tilde{h}_2/h_1) \in A^4$. Its first two coordinates recover $a$ and $v$ (hence $T_v$ and $h_1$), and its third coordinate recovers $\tilde{h}_1$ and hence $\tilde{y}$ by uniqueness of edge labels. Thus $A^4$ contains at least
+\[
+  \gg \frac{B e^6}{K^9 \log(2K)} \gg \frac{B^{13}}{K^{21}\log(2K)} = B^{5/2 - 21\epsilon - o(1)}
+\]
+approximate quadruples, contradicting Lemma~\ref{lem:energy} ($E \le B^{62/25 + o(1)}$) since $\frac{5}{2} - 21\epsilon > \frac{62}{25}$ for $\epsilon < 1/1050$. Therefore the pair bound holds for $L_s = \lfloor B^{1/2 + \epsilon} \rfloor$. Taking $\epsilon \uparrow 1/1050$ ($\alpha \uparrow 263/525$) and $D \downarrow 16$ in~\eqref{eq:renyi-tail} gives the third term in~\eqref{eq:explicit-23}, yielding $\overline{D}_{1/3}(\mu) \ge (\frac{263}{525} - \frac{1}{2})/16 = 1/16800$ and positivity for $q < 263/788$.
+\end{proof}
+
+\section{Conditional lower R\'enyi dimension bounds}\label{sec:liminf}
+
+\begin{proof}[Proof of Corollary~\ref{cor:liminf}]
+Write $b_s = h_2(a_s) + a_s \log_2 p$. By Lemma~\ref{lem:coding}(1) and the elementary bound $h_2(u) \ll_\xi u^{1-\xi}$ near $u = 0$, we have $b_s \ll_{\xi,p} t_s^{1-\xi}$ for every $0 < \xi < 1$.
+
+If $\limsup_{m\to\infty} (\log H_m)/(\log m) = \beta > 0$ and $t_s < 2^{-(1-\beta+\gamma)s}$ eventually for some $\gamma > 0$, choose $\xi \in (0,1)$ with $(1-\xi)(1-\beta+\gamma) = 1 - \beta + \delta > 1 - \beta$. Summing~\eqref{eq:entropy-step} with $M = 2N = 2^{s+1}$ across shells gives $H_{2^S} \ll S + 2^{\max(0, \beta-\delta)S}$, contradicting the $\limsup$ assumption. Thus $t_s \ge 2^{-(1-\beta+\gamma)s}$ infinitely often, and~\eqref{eq:renyi-tail} gives part~(1) as $\gamma \downarrow 0$.
+
+For parts~(2) and~(3), apply~\eqref{eq:entropy-step} with $M = \lceil N^a \rceil$ (reusing the same shell-$s$ list $\mathcal{L}_s$ for all cuts $N \le n < M$), taking any fixed $a > 1$ when $H_m = m^{\beta + o(1)}$, or any fixed $a > 1/\beta$ when $H_m \ge m^{\beta - o(1)}$ (using $H_N \le N\log_2 p$). In both cases $H_M - H_N - 1 \ge N^{a\beta - o(1)}$, so~\eqref{eq:entropy-step} forces $t_s^{1-\xi} \gg N^{-a(1-\beta) - o(1)}$ for \emph{every} large $s$. Because $m_{s+1} - m_s = O(1)$ and $H_q(m)$ is nondecreasing in $m$ for $0 < q < 1$, substituting into~\eqref{eq:renyi-tail} and letting $\xi \downarrow 0$ and $a \downarrow 1$ (resp.\ $a \downarrow 1/\beta$) gives parts~(2) and~(3).
+\end{proof}
+
+\section{Cross-scale transfer to the unrestricted pinned energy}\label{sec:pinned}
+
+Specialize now to $(p,r) = (2,3)$. We establish Theorem~\ref{thm:sieves}(1) via a finite conditional-digit transfer inspired by~\cite{Host1995,BLMV2009}.
+
+\begin{lemma}\label{lem:host-transfer}
+Fix $0 < \rho < 1$ and $0 < \kappa < \rho/2$. For all sufficiently large $m$, if a probability measure $\nu$ on $\T$ satisfies $t\nu \le \mu$ ($t > 0$) and $H_m(\nu) \ge \rho m$, then every interval $J \subset \T$ of length $1/(6 \cdot 2^k)$ with $0 \le k \le \kappa\log_2 m + O(1)$ obeys
+\begin{equation}\label{eq:host-lb}
+  \mu(J) \ge c_{\rho,\kappa}\, t\, |J|.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose $2\kappa < \rho_2 < \rho_1 < \rho$ and $0 < \gamma < (\rho - \rho_1)/8$, and set $\ell = \lfloor \log_2(\gamma m) \rfloor$, $Q = 2^\ell$. Partition the first $m$ binary digits into consecutive full blocks of length $\ell$ from the left, leaving a final suffix of length in $[2Q, 2Q + \ell - 1]$. By the chain rule from the right, some full block $a \in \{0,\dots,Q-1\}$ (preceded by $i$ bits and followed by a suffix word $z$) has conditional entropy at least $\rho_1 \ell$ given $z$, since otherwise $H_m(\nu) \le \rho_1 m + 2Q + \ell < \rho m$.
+
+Within each suffix fiber $z$, discard all blocks $a$ with conditional probability $p_z(a) > Q^{-\rho_2}$, retaining weights $w_z(a)$ and a subprobability $\nu' \le \nu$. Reporting the retention flag costs at most $1$ bit, retained outcomes cost at most $\ell$ bits, and discarded outcomes number at most $Q^{\rho_2}$ per fiber; averaging over $z$ gives $\nu'(\T) \ge \rho_1 - \rho_2 - 1/\ell$, bounded strictly away from $0$ for large $m$.
+
+Form the averaged pushforward $\omega = Q^{-1}\sum_{b=0}^{Q-1} (T_3^b T_2^i)_*\nu'$, which satisfies $t\omega \le \mu$ by joint invariance. Writing $z_*$ for the binary fraction of the suffix $z$, $T_2^i x$ lies within $4^{-Q}/Q$ of $(a+z_*)/Q$. For any $h \ne 0$ with $2$-adic valuation $v_2(h)$, the multiplicative order of $3 \bmod 2^d$ equals $2^{d-2}$ for all $d \ge 3$ (since $v_2(3^{2^j}-1) = j+2$ for $j \ge 1$), so as $b$ ranges over $\{0,\dots,Q-1\}$, each residue $j \equiv 3^b h \pmod Q$ occurs at most $4 \cdot 2^{v_2(h)}$ times. By Cauchy--Schwarz and Parseval on $\Z/Q\Z$, for each fiber $z$,
+\[
+  \frac{1}{Q}\sum_{b=0}^{Q-1}\left|\sum_{a=0}^{Q-1} w_z(a) e^{2\pi i a 3^b h / Q}\right|
+  \le 2\cdot 2^{v_2(h)/2}\left(\sum_{a=0}^{Q-1} w_z(a)^2\right)^{1/2}
+  \le 2\cdot 2^{v_2(h)/2} Q^{-\rho_2/2}.
+\]
+The shift $z_*$ contributes a unit-modulus phase, while the truncation error $4^{-Q}/Q$ changes $e^{2\pi i h 3^b T_2^i x}$ by at most $2\pi|h|(3/4)^Q$. Averaging over $z$ yields
+\begin{equation}\label{eq:fourier-omega}
+  |\widehat{\omega}(h)| \ll 2^{v_2(h)/2} Q^{-\rho_2/2} + |h|(3/4)^Q \qquad (h \ne 0).
+\end{equation}
+
+For an interval $J$ of length $2u = 1/(6 \cdot 2^k)$, let $\phi$ be the unit-height tent function supported on $J$. Then $\int \phi = u$ and $|\widehat{\phi}(h)| \le \min(u, 1/(uh^2))$ for $h \ne 0$. Since $\sum_{1 \le h \le H} 2^{v_2(h)/2} \ll H$, splitting at $1/u$ shows $\sum_{h \ne 0} 2^{v_2(h)/2}|\widehat{\phi}(h)| = O(1)$, while $\sum_{1 \le h \le Q} h\min(u, 1/(uh^2)) \ll u^{-1}\log Q \ll Q^\kappa \log Q \ll Q$ (as $\kappa < 1/2$). Summing~\eqref{eq:fourier-omega} for $0 < |h| \le Q$ and bounding $|h| > Q$ trivially by $\sum_{|h|>Q} 1/(uh^2) \ll 1/(uQ)$ gives
+\[
+  \left|\int \phi\,d\omega - u\,\nu'(\T)\right|
+  \ll Q^{-\rho_2/2} + Q(3/4)^Q + \frac{1}{uQ} = o(u),
+\]
+because $Q \asymp m$ and $u \gg Q^{-\kappa}$ with $2\kappa < \rho_2 < 1$. Hence $\mu(J) \ge t\omega(J) \ge t\int \phi\,d\omega \ge c_{\rho,\kappa}\, t\, |J|$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sieves}(1)]
+Suppose $t$ is the missed mass outside the $L$ heaviest dyadic cells of depth $m$, with $\log_2 L \ge \rho m$. If $t > 0$, cap each depth-$m$ cell's mass at $\min(p_I, t/L)$ while preserving the conditional distribution inside each cell. The total retained mass is at least $t$ (immediately if at least $L$ cells hit the cap, and otherwise the entire tail $t$ is retained). Normalizing gives a probability measure $\nu$ with $t\nu \le \mu$ and $\max \nu(I_m) \le 1/L$, hence $H_m(\nu) \ge \log_2 L \ge \rho m$.
+
+For any $g \in V_k$, $(g - g \circ T_3)^2$ is constant on intervals of length $1/(6 \cdot 2^k)$, so Lemma~\ref{lem:host-transfer} yields $E(g) \ge c_{\rho,\kappa}\, t\, E_{\lambda_{\T}}(g)$. To bound $E_{\lambda_{\T}}(g)$ below, choose a depth-$(k+1)$ cell $I$ where $|g|$ attains $\|g\|_\infty$, and put $f = 1_I - 1_{I+1/2}$. The $L^2(\lambda_{\T})$-adjoint of composition with $T_3$ is $(Ph)(x) = \frac{1}{3}\sum_{a=0}^2 h((x+a)/3)$. Since two intervals of equal length contain numbers of points of a lattice differing by at most $1$, $\|P^j f\|_\infty \le 3^{-j}$ while $\|P^j f\|_1 \le 2|I|$, so $h = \sum_{j \ge 0} P^j f$ converges in $L^2(\lambda_{\T})$ with $\|h\|_2 = O(\sqrt{|I|})$ and $(I-P)h = f$. By Cauchy--Schwarz, $2|I|\|g\|_\infty = |\langle f, g \rangle| = |\langle h, g - g \circ T_3 \rangle| \ll \sqrt{|I|}\, E_{\lambda_{\T}}(g)^{1/2}$, giving $E_{\lambda_{\T}}(g) \gg 2^{-k}\|g\|_\infty^2$. Using $1 = \int g\psi\,d\mu \le \|g\|_\infty \|\psi\|_\infty$ proves the finite transfer
+\begin{equation}\label{eq:finite-transfer}
+  C_k(\psi) \ge \frac{c_{\rho,\kappa}\, 2^{-k}}{\|\psi\|_\infty^2}\, t \qquad (l \le k \le \kappa\log_2 m + O(1),\ 2\kappa < \rho).
+\end{equation}
+
+Now take $m = \lfloor s/10 \rfloor$ and $L = \lfloor 2^{\rho' m} \rfloor$ with $2\kappa < \rho < \rho' < 1/2$. By Dirichlet's pigeonhole theorem, there is a reduced fraction $a/b_0$ with $1 \le b_0 \le B$ and $|b_0\theta - a| \le 1/B$; by~\eqref{eq:matveev} with $\tau = 8$, $b_0 \gg B^{1/8}$. Every block of $b_0$ consecutive phases $\{b\theta\}$ lies within $1/B$ of a translate of a mesh-$1/b_0$ grid, so any interval of length $h$ captures a fraction $O(h + 1/b_0)$ of the rows $0 \le b < B$. Since $v \mapsto c 2^v$ has bounded inverse derivative on $[0,1]$, each ordered pair of depth-$m$ cells captures a fraction $O(2^{-m} + B^{-1/8}) = O(2^{-m})$ of rows (as $1/8 > 1/10$). Multiplying by $L^2$ gives $o(1)$, establishing the pair bound. Lemma~\ref{lem:coding} gives $\sum_s 2^s t_s = \infty$, and~\eqref{eq:finite-transfer} at $k_s = \lfloor \kappa \log_2 s \rfloor$ proves~\eqref{eq:pinned-sieve}. Nesting $V_k \subset V_{k+1}$ gives $C_k(\psi) > 0$ for all $k \ge l$, and if $C_k(\psi) \le 2^{-2^{Ak}}$ eventually for $A > 4$, choosing $1/A < \kappa < 1/4$ makes~\eqref{eq:pinned-sieve} converge, contradiction.
+\end{proof}
+
+\section{Coherent column tests and calibrated fields}\label{sec:columns}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sieves}(2)]
+Fix $0 < c < \alpha < 1$, choose $D > \alpha$ from Section~\ref{sec:definable} for $(p,r)=(2,3)$, and put $k = \lfloor cs \rfloor$, $m = \lceil Ds \rceil$. Write a field $g \in V_k$ as $g(x) = (-1)^{\lfloor 2x \rfloor} f(\lfloor 2^k T_2 x \rfloor)$, and define the $1$-Lipschitz loss $\ell_*(z) = \min(1, |1-z|)$, so every wrong sign prediction costs $1$. Choose $0 < \varepsilon < 1/2$ with $c + D h_2(\varepsilon) < \alpha$. The set of length-$m$ binary words whose suffix-based prediction makes at most $\varepsilon(m-k)$ mistakes has cardinality at most
+\[
+  2^k \sum_{j \le \varepsilon(m-k)} \binom{m-k}{j} \le 2^{k + (m-k)h_2(\varepsilon)} \le B^\alpha
+\]
+for large $s$, forming a fixed short list $\mathcal{L}_s$ of size $\le B^\alpha$.
+
+For $x \in \T$, define the two rectangle quantities
+\[
+  U_s(g,x) = \frac{1}{N}\sum_{a=0}^{3N} \ell_*(g(T_2^a x)), \qquad
+  V_s(g,x) = \frac{1}{N}\sum_{a=0}^{3N} \max_{0 \le b < B} |g(T_2^a T_3^b x) - g(T_2^a x)|^2.
+\]
+For every cut $N \le n < 2N$ and fixed $0 \le j < m-k$, the indices $a = n - 2 - \lfloor b\theta \rfloor + j$ ($0 \le b < B$) are distinct (since $\theta = \log_2 3 > 1$) and lie in $[0, 3N]$ for large $s$. Averaging $\ell_*(g(T_2^j Y_{n,b}(x)))$ over $j$ and $b$ via the $1$-Lipschitz property of $\ell_*$ and Cauchy--Schwarz shows that this average is at most $C_0(U_s(g,x) + \sqrt{V_s(g,x)})$ for an absolute constant $C_0$. Hence whenever $C_0(U_s + \sqrt{V_s}) < 3\varepsilon/8$, the point $x$ misses $\mathcal{L}_s$ on fewer than $3/8$ of the rows $0 \le b < B$ simultaneously for \emph{every} cut $N \le n < 2N$. By telescoping along each column $0 \le b < B$ and joint invariance,
+\begin{equation}\label{eq:rect-energy}
+  \int_{\T} V_s(g,x)\,d\mu(x) \le 4 B^2 E(g),
+\end{equation}
+and when $g \in \{-1,1\}$ pointwise, a sign change along a column costs at least one step of size $4$, improving~\eqref{eq:rect-energy} to $4 B E(g)$.
+
+Now assume $g_k \to 1$ $\mu$-a.s., and put $Z_j = \sup_{k \ge j} \ell_*(g_k) \downarrow 0$ a.s. For any fixed $u > 0$, $M \ge 1$, and $R \ge 1$, scanning $0 \le r < R$ greedily to pick disjoint witnessing intervals of length $\le M$ where the average of $Z_j \circ T_2^a$ exceeds $u$ covers all marked starts within $[0, R+M)$, so integrating by $T_2$-invariance and letting $R, M \to \infty$ gives $\mu(\sup_{L \ge 1} \frac{1}{L}\sum_{a=0}^{L-1} Z_j(T_2^a x) > u) \le u^{-1}\int Z_j\,d\mu \to 0$. Thus $U_s(g_{\lfloor cs \rfloor}, x) \to 0$ a.s. If $\sum_s 2^{2s} E(g_{\lfloor cs \rfloor}) < \infty$ (resp.\ $\sum_s 2^s E(g_{\lfloor cs \rfloor}) < \infty$ for signs), then Markov's inequality and~\eqref{eq:rect-energy} imply that $\mu$-a.e.\ $x$ passes the uniform-cut test for all sufficiently large $s$, forcing $\mu$ to be purely atomic by the code of Lemma~\ref{lem:coding}, contradiction. Letting $c \uparrow 1$ yields~\eqref{eq:cal-sieve}.
+
+For the reverse conditional forecasts, write $D_i \in \{0,1\}$ for the terminating binary digits of $x$, $S = (-1)^{D_1}$, $f_k = \E[S \mid D_2,\dots,D_{k+1}]$, and $g_k = S f_k \in V_k$. At zero entropy rate, $H_{k+1} - H_k = H(D_1 \mid D_2,\dots,D_{k+1}) \to 0$; since $1 - z^2 \le 2h_2((1+z)/2)$, we have $\int(1-f_k^2)\,d\mu \to 0$, so $f_k \to S$ in $L^2$ and $\mu$-a.s.\ (by stopping at the first $j \ge k$ with $|f_j - f_k| > u$ and applying conditional Jensen), whence $g_k \to 1$ and $S\,\sgn(f_k) \to 1$ a.s.
+
+To obtain the upper budget, at depth $J$ set $X = \lfloor 2^J x \rfloor$, $Y = \lfloor 2^J T_3 x \rfloor$, and $e = \lfloor 3\{2^J x\} \rfloor \in \{0,1,2\}$, so $Y \equiv 3X + e \pmod{2^J}$. Reading digits from least to most significant, conditioning on $e$ bijectively matches prefixes of $X$ and $Y$ up to a prefix-dependent sign swap. At step $k+1$, let $P, Q$ be the unconditional-on-$e$ child laws at the two prefixes (with $Q$ pulled back by the swap) and $R$ the conditional law given the prefix and $e$. By binary Pinsker's inequality $\|R - P\|_1^2 \le 2\KL(R \| P)$ (in nats), we get $\|P - Q\|_1^2 \le 4(\KL(R\|P) + \KL(R\|Q))$. Averaging and applying $T_2^{J-k-1}$ identifies the left side with $E(g_k)$, while the chain rule sums the right side to $4(I(X;e) + I(Y;e)) \le 8\ln 3$. Thus $\sum_{k \ge 0} E(g_k) \le 8\ln 3$, and for $k \ge l$, conditioning gives $\int g_k\psi\,d\mu = \Delta$, yielding $\Delta^2 \sum_{k \ge l} C_k(\psi) \le 8\ln 3$. Finally, for any minimizer $h_k$ of $C_k(\psi)$, the perturbation $g_k - \Delta h_k \in V_k$ has zero inner product with $\psi$, so first variation gives $E(g_k) = \Delta^2 C_k(\psi) + E(g_k - \Delta h_k)$.
+\end{proof}
+
+\section{A projectively consistent finite-relaxation counterexample}\label{sec:counterexample}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sieves}(3)]
+For $j \ge 1$, put $d_j = 6^j + 1$, let $\sigma_j$ be the uniform probability measure on $\{a/d_j : 1 \le a \le 6^j\}$, and define
+\begin{equation}\label{eq:mu-star}
+  \mu_* = \frac{1}{2}\delta_0 + \sum_{j \ge 1} \frac{1}{2j(j+1)}\sigma_j.
+\end{equation}
+Each $\sigma_j$ omits $0$, is invariant under $T_2$ and $T_3$, and is symmetric under $x \mapsto 1 - x$; thus for $\psi = 1_{[0,1/2)} - 1_{[1/2,1)}$ we have $\int \psi\,d\mu_* = 1/2$. For every $j \ge h$, multiplying the half-open interval $[u/6^h, (u+1)/6^h)$ by $6^j+1$ shows it contains exactly $6^{j-h}$ points of $\{1,\dots,6^j\}$, so $\sigma_j([u/6^h, (u+1)/6^h)) = 6^{-h}$. Hence $\mu_*$ has full support and coincides identically on the entire $6^h$-grid algebra with
+\begin{equation}\label{eq:rho-h}
+  \rho_h = \frac{1}{2}\delta_0 + \sum_{1 \le j < h} \frac{1}{2j(j+1)}\sigma_j + \frac{1}{2h}\lambda_{\T}.
+\end{equation}
+
+Let $\eta_h$ be uniform on $[0, 6^{-4h}]$, and define the absolutely continuous probability measure
+\[
+  \nu_h = \rho_h * \left(\frac{1}{h^2}\sum_{a,b=0}^{h-1} (T_2^a T_3^b)_*\eta_h\right).
+\]
+Every shift in the convolving kernel is at most $6^{h-1}\cdot 6^{-4h} = 6^{-3h-1}$, strictly smaller than the distance $\ge 1/(d_j 6^h) > 6^{-2h-1}$ from any retained atom of $\rho_h$ to the next right boundary of a $6^h$-cell. Thus $\nu_h$ agrees identically with $\rho_h$ (and $\mu_*$) on the $6^h$-grid algebra, while invariance of $\rho_h$ under the group endomorphisms $T_2, T_3$ gives $\sup_E |(T_i)_*\nu_h(E) - \nu_h(E)| \le 1/h$ ($i=2,3$) by cancellation of all but one boundary row of the $h \times h$ average.
+
+For the entropies, the component index $J$ in~\eqref{eq:mu-star} has finite entropy ($\sum j^{-2}\log(j+1) < \infty$), while the conditional depth-$m$ word entropy on component $j$ is $j\log_2 6$ when $6^j + 1 \le 2^m$ and at most $m$ otherwise; summing via the harmonic series gives $H_m \asymp \log(m+1)$. From~\eqref{eq:rho-h} at $h = m$, every depth-$m$ dyadic cell has mass $P_m(u) \ge 2^{-m}/(2m)$, so $m - \frac{q}{1-q}\log_2(2m) \le H_q(m) \le m$ and hence $D_q(\mu_*) = 1$ for every $0 < q < 1$.
+
+Finally, putting $M = 2^k$, test $g = 1_{[0,1/(2M))} - 1_{[1/2, 1/2+1/(2M))} \in V_k$. Its pin is $\ge 1/2$, its energy vanishes on $\delta_0$ and on all $\sigma_j$ with $d_j \le M$ (since $1/d_j > 1/(2M)$ and $\frac{(d_j+1)/2}{d_j} \ge \frac{1}{2} + \frac{1}{2M}$), and on each component $d_j > M$ it has energy $O(1/M)$ over combined weight $O(1/(k+1))$, giving $C_k(\psi) \ll 2^{-k}/(k+1)$. Conversely, applying~\eqref{eq:rho-h} at $h = k+1$ together with the Haar estimate $E_{\lambda_{\T}}(g) \gg 2^{-k}\|g\|_\infty^2$ from Section~\ref{sec:pinned} yields $C_k(\psi) \gg 2^{-k}/(k+1)$.
+\end{proof}
+
+\begin{remark}
+In~\eqref{eq:mu-star}, the atom at $0$ keeps $\max_u P_m(u) \ge 1/2$ for all $m$. If instead a compatible sequence of finite-horizon approximations satisfies a uniform max-cell envelope $\max_u P_m(u) \le \omega(m) \to 0$, then any weak-$*$ subsequential limit is genuinely atomless and inherits all finite invariance identities and any nonzero imbalance.
+\end{remark}
+
+\begin{thebibliography}{14}
+
+\bibitem{BadeaGrivaux2023}
+C.~Badea and S.~Grivaux,
+\emph{Around Furstenberg's times $p$, times $q$ conjecture},
+arXiv:2303.01089 (2023).
+
+\bibitem{BLMV2009}
+J.~Bourgain, E.~Lindenstrauss, P.~Michel, and A.~Venkatesh,
+\emph{Some effective results for $\times a \times b$},
+Ergodic Theory Dynam.\ Systems \textbf{29} (2009), 1705--1722.
+
+\bibitem{BMS2006}
+Y.~Bugeaud, M.~Mignotte, and S.~Siksek,
+\emph{Classical and modular approaches to exponential Diophantine equations I. Fibonacci and Lucas perfect powers},
+Ann.\ of Math.\ (2) \textbf{163} (2006), 969--1018.
+
+\bibitem{BurtonJuschenko2026}
+P.~Burton and K.~Juschenko,
+\emph{Rudolph--Johnson without dynamics},
+arXiv:2610.07317 (2026).
+
+\bibitem{FQQ2023}
+A.~Fan, H.~Queff\'elec, and M.~Queff\'elec,
+\emph{Old and new results on the Furstenberg sets},
+arXiv:2303.06850 (2023).
+
+\bibitem{Habegger2018}
+P.~Habegger,
+\emph{Diophantine approximations on definable sets},
+Selecta Math.\ (N.S.) \textbf{24} (2018), 1633--1675; arXiv:1608.04547.
+
+\bibitem{Hochman2026}
+M.~Hochman,
+\emph{Times $2$, times $3$, and dimension of invariant measures},
+arXiv:2609.21481 (2026).
+
+\bibitem{Host1995}
+B.~Host,
+\emph{Nombres normaux, entropie, translations},
+Israel J.\ Math.\ \textbf{91} (1995), 419--428.
+
+\bibitem{Johnson1992}
+A.~S.~A.~Johnson,
+\emph{Measures on the circle invariant under multiplication by a nonlacunary subsemigroup of the integers},
+Israel J.\ Math.\ \textbf{77} (1992), 211--240.
+
+\bibitem{Lindenstrauss2001}
+E.~Lindenstrauss,
+\emph{$p$-adic foliation and equidistribution},
+Israel J.\ Math.\ \textbf{122} (2001), 29--42.
+
+\bibitem{MRSS2019}
+B.~Murphy, M.~Rudnev, I.~D.~Shkredov, and Y.~N.~Shteinikov,
+\emph{On the few products, many sums problem},
+J.\ Th\'eor.\ Nombres Bordeaux \textbf{31} (2019), 573--602; arXiv:1712.00410.
+
+\bibitem{Rhin1987}
+G.~Rhin,
+\emph{Approximants de Pad\'e et mesures effectives d'irrationalit\'e},
+S\'eminaire de Th\'eorie des Nombres, Paris 1985--86, Progr.\ Math.\ \textbf{71}, Birkh\"auser, Boston, 1987, pp.~155--164.
+
+\bibitem{Rudolph1990}
+D.~J.~Rudolph,
+\emph{$\times 2$ and $\times 3$ invariant measures and entropy},
+Ergodic Theory Dynam.\ Systems \textbf{10} (1990), 395--406.
+
+\bibitem{ShkredovZhelezov2018}
+I.~D.~Shkredov and D.~Zhelezov,
+\emph{On additive bases of sets with small product set},
+Int.\ Math.\ Res.\ Not.\ IMRN (2018), no.~5, 1585--1599; arXiv:1606.02320.
+
+\end{thebibliography}
+
+\end{document}
